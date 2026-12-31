@@ -1,9 +1,10 @@
 {
   "job": "紫金山实验室 · 普适通信研究中心 · 副研究员",
   "jobEn": "Associate Research Fellow · Purple Mountain Laboratories",
-  "zh": "我研究 5G/6G 无线通信、大规模 MIMO、短波移动通信与边缘计算。通过搭建多通道收发系统和开展外场测量，我希望弄清如何让多根天线协同工作，让更多用户共享有限的无线频谱。",
-  "en": "I study 5G/6G wireless systems, massive MIMO, HF mobile communications and edge computing. I build multichannel radios and conduct field measurements to understand how antenna arrays can help more users share the radio spectrum.",
+  "zh": "长期从事 5G/6G 无线通信、大规模 MIMO、短波移动通信等理论研究及系统研发工作。",
+  "en": "I have extensive experience in theoretical research and system development in 5G/6G wireless communications, massive MIMO, and HF mobile communications.",
   "scholar": "https://scholar.google.com/citations?user=KFZcjIgAAAAJ&hl=zh-CN&oi=sra",
+  "photo": "/media/个人免冠照片-yfq.jpg",
   "history": [
     {
       "zh": "2020 年至今 · 紫金山实验室普适通信研究中心，无线通信研究。",
