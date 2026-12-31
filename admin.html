@@ -1,0 +1,147 @@
+---
+layout: none
+permalink: /admin/
+---
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>内容管理 · 杨付乾</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:26px;color:#173e39;background:#f5f8f5;font:16px/1.7 system-ui,sans-serif}a{color:#00685d;text-underline-offset:4px}h1{font:700 34px/1.3 serif;margin:14px 0}nav,header,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}header{justify-content:space-between}button,.btn,select,input,textarea{border:1px solid #cadad3;padding:10px 13px;border-radius:8px;background:white;font:inherit;color:inherit}button,.btn{cursor:pointer;text-decoration:none}button:hover,.active,.btn{background:#06695d;color:white}main{display:grid;grid-template-columns:31% 1fr;gap:20px;margin-top:20px}section,aside,details{padding:21px;background:white;border:1px solid #dbe5df;border-radius:15px;min-width:0}aside{align-self:start}details{margin:18px 0;padding:13px 20px}summary{cursor:pointer}input:not([type=checkbox]),textarea,select{width:100%;display:block;margin:5px 0 14px}textarea{min-height:108px;resize:vertical}#items{max-height:69vh;overflow:auto}#items button{width:100%;text-align:left;font-size:14px;margin:3px 0;overflow-wrap:anywhere}small,#status{color:#536d64}#preview{overflow-wrap:anywhere;background:#f1f7f4;padding:16px;margin:12px 0}#preview:empty{display:none}label{display:block}#remove{color:#973e25}#remove:hover{background:#ffece4}fieldset{border:1px solid #cadad3;border-radius:8px;margin:15px 0}h2{margin-top:0} @media(max-width:740px){main{display:block}aside{margin-bottom:12px}#items{max-height:180px}body{padding:13px}}
+</style>
+<header><a href="/">← 杨付乾 · 学术主页</a><a class="btn" href="https://app.pagescms.org/" target="_blank" rel="noopener">登录 Pages CMS ↗</a></header>
+<h1>内容管理</h1>
+<details open><summary>如何保存并发布</summary>
+<p><b>直接在线编辑</b>　从右上角登录 Pages CMS，首次安装时只选择 fuqiany.github.io。进入 main 分支，选择栏目，填写并保存。这里填写的草稿不会同步到 Pages CMS。</p>
+<p><b>使用下方表单</b>　可导入 DOI、勾选项目、预览并暂存多条修改。完成后复制本栏目数据，打开 GitHub 编辑页，在代码区按 Ctrl+A、Ctrl+V，检查差异后点 Commit changes。每个栏目单独提交。</p>
+<small>草稿仅在当前标签页内有效，刷新会丢失。仓库内容公开，请只填写可公开资料。提交后等待部署完成再刷新。</small></details>
+<nav id="nav"></nav><p id="status" role="status">正在载入资料…</p>
+<main><aside><div class="row"><button id="add">＋ 新增</button><a id="history" target="_blank">修改历史 ↗</a></div><input type="search" id="search" placeholder="搜索标题、编号或年份"><div id="items"></div></aside>
+<section><h2 id="heading"></h2><form id="form"></form><div class="row"><button class="active" id="save">暂存修改</button><button id="show">预览</button><button id="remove">删除此条</button></div>
+<div id="preview"></div><hr><p id="note" role="status"></p><div class="row"><button id="copy">① 复制本栏目数据</button><a id="edit" target="_blank" rel="noopener">② 打开 GitHub 编辑页 ↗</a></div></section></main><script>
+const schema={"papers":[{"name":"title","label":"论文标题","type":"string","required":true},{"name":"doi","label":"DOI（10. 开头）","type":"string","required":false},{"name":"authors","label":"作者","type":"string","required":true},{"name":"venue","label":"期刊或会议、卷期及页码","type":"string","required":true},{"name":"year","label":"年份","type":"string","required":true},{"name":"type","label":"论文类型","type":"select","required":true,"options":{"values":[{"value":"journal","label":"期刊"},{"value":"conference","label":"会议"}]}},{"name":"pdf","label":"公开全文链接","type":"string","required":false},{"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}],"patents":[{"name":"title","label":"专利名称","type":"string","required":true},{"name":"number","label":"公开或授权公告号","type":"string","required":true},{"name":"authors","label":"发明人","type":"string","required":true},{"name":"date","label":"公开或授权公告日（年.月.日）","type":"string","required":true},{"name":"status","label":"法律状态","type":"select","required":true,"options":{"values":[{"value":"application","label":"申请已公开"},{"value":"grant","label":"已授权"}]}},{"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}],"projects":[{"name":"zh","label":"中文名称","type":"string","required":true},{"name":"slug","label":"唯一网址标识（英文、数字或短横线，发布后保持不变）","type":"string","required":true},{"name":"period","label":"执行时间","type":"string","required":false},{"name":"source","label":"资助来源与编号","type":"string","required":false},{"name":"role","label":"本人角色","type":"string","required":false},{"name":"en","label":"英文名称","type":"string","required":false},{"name":"sourceEn","label":"英文来源","type":"string","required":false},{"name":"roleEn","label":"英文角色","type":"string","required":false},{"name":"category","label":"研究方向","type":"string","required":false},{"name":"fund","label":"科普页资助全称与编号（留空沿用资助来源）","type":"string","required":false},{"name":"question","label":"科普标题","type":"string","required":false},{"name":"story","label":"科普正文（空行分段，## 小标题，保留已有的 [互动演示]）","type":"text","required":false},{"name":"image","label":"科普配图","type":"image","required":false},{"name":"caption","label":"图片说明","type":"string","required":false},{"name":"updated","label":"更新日期（YYYY-MM-DD）","type":"string","required":false}],"awards":[{"name":"zh","label":"中文名称","type":"string","required":true},{"name":"year","label":"年份","type":"string","required":true},{"name":"en","label":"英文名称","type":"string","required":false},{"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}],"research":[{"name":"zh","label":"中文名称","type":"string","required":true},{"name":"en","label":"英文名称","type":"string","required":false},{"name":"q","label":"科普问题","type":"string","required":true},{"name":"body","label":"通俗解答","type":"text","required":false},{"name":"qEn","label":"英文问题","type":"string","required":false},{"name":"bodyEn","label":"英文解答","type":"text","required":false},{"name":"keyword","label":"相关论文检索词","type":"string","required":false}],"profile":[{"name":"job","label":"单位与职称","type":"string","required":true},{"name":"jobEn","label":"英文单位与职称","type":"string","required":false},{"name":"zh","label":"个人介绍","type":"text","required":false},{"name":"en","label":"英文介绍","type":"text","required":false},{"name":"scholar","label":"Google 学术网址","type":"string","required":true},{"name":"photo","label":"个人照片","type":"image","required":false},{"name":"history","label":"教育与工作经历","type":"object","required":false,"list":true,"fields":[{"name":"zh","label":"中文经历","type":"string","required":true},{"name":"en","label":"英文经历","type":"string","required":false}]}]},labels={"papers":"论文","patents":"专利","projects":"科研项目与科普","awards":"荣誉与资助","research":"研究领域","profile":"个人资料"};
+const originals=["U26A2026","satellite-mimo","62301363","channel-map","6g-radio","b5g","61971286","space-ground","61601288","2018YFB1801100","BK20192002"];
+function projectLink(s){return originals.includes(s)?'/projects/'+s+'/':'/projects/?id='+encodeURIComponent(s)}
+function safe(u){return /^(https?:\/\/|\/[^/\\])/i.test(u||'')?u:''}
+async function loadData(k){const r=await fetch('/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
+function story(s){
+ const e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ return (s||'').split(/\n\s*\n/).map(p=>{
+ if(p.trim()==='[互动演示]')return '<div class="slot"></div>'
+ let tag=p.startsWith('## ')?'h2':'p'
+ return '<'+tag+'>'+e(p.replace(/^## /,'')).replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g,(m,img,t,url)=>safe(url)?img?'<img style="max-width:100%" alt="'+t+'" src="'+url+'">':'<a href="'+url+'">'+t+'</a>':m).replace(/\n/g,'<br>')+'</'+tag+'>'
+ }).join('')
+}
+function picture(p){if(!safe(p.image))return '';let img=document.createElement('img');img.src=p.image;img.alt=p.caption||'';img.style.maxWidth='100%';return img.outerHTML}
+
+const $=id=>document.getElementById(id),store={},dirty=new Set(),base='https://github.com/fuqiany/fuqiany.github.io/'
+function el(tag,t,par){let a=document.createElement(tag);a.textContent=t;par.append(a);return a}
+let k,i,changed=false,original={}
+const rows=()=>store[k],ok=()=>!changed||confirm('放弃尚未暂存的填写内容？')
+function list(){
+ $('items').replaceChildren()
+ rows().forEach((r,n)=>{
+ let title=[r.year||r.date||r.period,r.title||r.zh||r.job].filter(Boolean).join(' · ')
+ if(!JSON.stringify(r).toLowerCase().includes($('search').value.toLowerCase()))return
+ let b=el('button',title,$('items'));b.className=i===n?'active':'';b.onclick=()=>{if(ok())openRow(n)}
+ })
+ $('status').textContent=labels[k]+' · '+rows().length+' 条'+(dirty.size?'　未发布的本地修改有 '+[...dirty].map(x=>labels[x]).join('、'):'')
+}
+function input(x,r,parent,key=x.name){
+ let label=el('label',x.label+(x.type==='image'?'（图片网址或 /media/ 路径）':'')+(x.required?' *':''),parent)
+ let a=el(x.type==='select'?'select':x.type==='text'?'textarea':'input','',label)
+ if(x.options)for(let o of x.options.values)a.add(new Option(o.label,o.value))
+ a.name=key;a.required=x.required;a.value=r[x.name]??a.value
+ if(key==='story')a.rows=18
+ if(key==='doi'){
+ let b=el('button','从 Crossref 导入论文信息',parent);b.type='button'
+ let msg=el('small','　请核对作者、年份与卷页',parent)
+ b.onclick=async()=>{
+ let doi=a.value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')
+ if(!/^10\.\d{4,9}\/\S+$/.test(doi)){msg.textContent='请填写有效 DOI';return}
+ msg.textContent=' 查询中…'
+ try{
+ let r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi))
+ if(!r.ok)throw Error()
+ let m=(await r.json()).message
+ if(!a.isConnected||!confirm('用检索到的内容更新当前表单？\n'+m.title[0]))return
+ let fields={doi,title:m.title[0],authors:m.author?.map(x=>x.name||[x.given,x.family].filter(Boolean).join(' ')).join(', '),venue:[m['container-title']?.[0],m.volume,m.issue?'('+m.issue+')':'',m.page].filter(Boolean).join(', '),year:m.published?.['date-parts']?.[0]?.[0],type:m.type==='proceedings-article'?'conference':'journal'}
+ for(let [key,v] of Object.entries(fields))if(v)$('form').elements.namedItem(key).value=v
+ changed=true;msg.textContent=' 已导入，请核对后暂存。'
+ }catch{msg.textContent=' 未找到记录或网络不可用，可手动填写。'}
+ }
+ }
+}
+function openRow(n){
+ i=n;original=rows()[i]||{};changed=false;list()
+ $('heading').textContent=(n<0?'新增':'编辑')+labels[k]
+ $('note').textContent=$('preview').textContent=''
+ $('add').hidden=k==='profile';$('remove').hidden=n<0||k==='profile'
+ let form=$('form');form.replaceChildren()
+ for(let x of schema[k]){
+ if(x.name==='projects'){
+ let group=el('fieldset','',form);el('legend','关联项目（仅勾选已确认资助的项目）',group)
+ let ids=new Map(store.projects.map(p=>[p.slug,p.zh]))
+ for(let id of original.projects||[])if(!ids.has(id))ids.set(id,'目录中未找到')
+ for(let [id,title] of ids){
+ let l=el('label','',group),c=el('input','',l);c.type='checkbox';c.name='projects';c.value=id;c.checked=original.projects?.includes(id)||false;l.append(' '+id+' · '+title)
+ }
+ }else if(x.name==='history'){
+ let group=el('fieldset','',form);el('legend',x.label,group)
+ function pair(r){let div=el('div','',group);for(let y of x.fields)input(y,r,div,'history'+y.name)
+ let b=el('button','移除此段',div);b.type='button';b.onclick=()=>{div.remove();changed=true}}
+ for(let r of original.history||[])pair(r)
+ let b=el('button','＋ 增加经历',form);b.type='button';b.onclick=()=>{pair({});changed=true}
+ }else input(x,original,form)
+ }
+}
+function selectKey(key,id){
+ if(!ok())return;k=key;$('search').value=''
+ for(let a of $('nav').children)a.className=a.dataset.k===key?'active':''
+ $('history').href=base+'commits/main/'+k+'.json';$('edit').href=base+'edit/main/'+k+'.json'
+ openRow(id?rows().findIndex(x=>x.slug===id):rows().length?0:-1)
+}
+function getRow(){
+ let d=new FormData($('form')),r={...original}
+ for(let x of schema[k]){
+ if(x.name==='projects')r.projects=d.getAll('projects')
+ else if(x.name==='history')r.history=d.getAll('historyzh').map((zh,n)=>({zh,en:d.getAll('historyen')[n]}))
+ else r[x.name]=d.get(x.name).trim()
+ }
+ return r
+}
+$('form').oninput=()=>{changed=true;$('note').textContent='有修改尚未暂存'}
+$('form').onsubmit=e=>e.preventDefault()
+$('search').oninput=list
+$('add').onclick=()=>{if(ok())openRow(-1)}
+$('show').onclick=()=>{
+ let r=getRow(),box=$('preview');box.replaceChildren()
+ el('h3',r.question||r.title||r.q||r.job||r.zh,box)
+ for(let v of [r.authors,r.venue,r.number,r.date,r.period,r.source,r.role,r.year,r.body,r.job&&r.zh,r.doi,r.projects?.join(' · ')])if(v)el('p',v,box)
+ box.insertAdjacentHTML('beforeend',picture({...r,image:r.image||r.photo})+story(r.story))
+ box.scrollIntoView({block:'nearest'})
+}
+$('save').onclick=()=>{
+ if(!$('form').reportValidity())return
+ let r=getRow()
+ if(k==='projects'&&(!/^[a-zA-Z0-9][a-zA-Z0-9-]*$/.test(r.slug)||(original.slug&&original.slug!==r.slug)||rows().some((x,n)=>n!==i&&x.slug===r.slug)))return alert('请使用唯一的英文、数字或短横线标识，已有标识不可改动。')
+ if(r.doi)r.doi=r.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')
+ if(rows().some((x,n)=>n!==i&&((r.doi&&x.doi?.toLowerCase()===r.doi.toLowerCase())||(r.number&&x.number===r.number))))return alert('此 DOI 或公告号已存在。')
+ if(i<0){rows().unshift(r);i=0}else rows()[i]=r
+ dirty.add(k);$('search').value='';openRow(i);$('note').textContent='已在本页暂存。请复制并提交 '+k+'.json 后发布。'
+}
+$('remove').onclick=()=>{if(confirm('从本栏目移除此条？提交前不会影响线上数据。')){rows().splice(i,1);dirty.add(k);openRow(rows().length?0:-1)}}
+$('copy').onclick=async()=>{
+ if(changed)return alert('请先暂存当前修改')
+ const value=JSON.stringify(k==='profile'?rows()[0]:rows(),null,2)+'\n'
+ try{
+ let current=await loadData(k)
+ if(JSON.stringify(current)!==snap[k])return alert('线上内容已更新，请勿覆盖。请另存当前修改并刷新核对。')
+ await navigator.clipboard.writeText(value);$('note').textContent='已复制 '+k+'.json，请在 GitHub 编辑区全选替换、核对并提交。'
+ }catch{$('note').textContent='复制或版本检查失败。请先核对线上版本，再全选复制下方内容。';let a=el('textarea',value,$('note'));a.select()}
+}
+window.onbeforeunload=e=>{if(changed||dirty.size){e.preventDefault();e.returnValue=''}}
+let snap={}
+Promise.all(Object.keys(schema).map(async key=>{let v=await loadData(key);snap[key]=JSON.stringify(v);store[key]=key==='profile'?[v]:v||[]})).then(()=>{
+ for(let key in schema){let b=el('button',labels[key],$('nav'));b.dataset.k=key;b.onclick=()=>selectKey(key)}
+ let [key,id]=location.hash.slice(1).split('/')
+ selectKey(Object.hasOwn(schema,key)?key:'papers',id)
+}).catch(()=>{$('status').textContent='数据加载失败，请刷新后重试。'})
+</script></html>

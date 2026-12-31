@@ -38,3 +38,58 @@ $('metric').textContent='正前方功率相对理想值下降 '+Math.max(0,-db(0
 }
 $('num').oninput=$('err').oninput=draw;draw();
 }
+
+;const originals=["U26A2026","satellite-mimo","62301363","channel-map","6g-radio","b5g","61971286","space-ground","61601288","2018YFB1801100","BK20192002"];
+function projectLink(s){return originals.includes(s)?'/projects/'+s+'/':'/projects/?id='+encodeURIComponent(s)}
+function safe(u){return /^(https?:\/\/|\/[^/\\])/i.test(u||'')?u:''}
+async function loadData(k){const r=await fetch('/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
+function story(s){
+ const e=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+ return (s||'').split(/\n\s*\n/).map(p=>{
+ if(p.trim()==='[互动演示]')return '<div class="slot"></div>'
+ let tag=p.startsWith('## ')?'h2':'p'
+ return '<'+tag+'>'+e(p.replace(/^## /,'')).replace(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g,(m,img,t,url)=>safe(url)?img?'<img style="max-width:100%" alt="'+t+'" src="'+url+'">':'<a href="'+url+'">'+t+'</a>':m).replace(/\n/g,'<br>')+'</'+tag+'>'
+ }).join('')
+}
+function picture(p){if(!safe(p.image))return '';let img=document.createElement('img');img.src=p.image;img.alt=p.caption||'';img.style.maxWidth='100%';return img.outerHTML}
+
+;(async()=>{
+const main=document.querySelector('main'),id=main.dataset.id||new URLSearchParams(location.search).get('id')
+const el=(tag,t,parent,cls)=>{let a=document.createElement(tag);a.textContent=t||'';if(cls)a.className=cls;parent.append(a);return a}
+const projects=await loadData('projects')
+if(!id){
+ $('cards').replaceChildren()
+ for(let p of projects){
+ let a=el('a','',$('cards'),'card');a.href=projectLink(p.slug)
+ el('small',[p.category,p.period].filter(Boolean).join('　'),a);el('h2',(p.question||p.zh)+' ↗',a);el('span',p.zh,a);el('small',p.fund||p.source,a)
+ }
+ $('find').oninput();return
+}
+const p=projects.find(x=>x.slug===id)
+if(!p){main.textContent='此项目已移出目录。';return}
+let demo=$('demo'),qr=$('qr'),copy=$('copy')
+main.className='';main.replaceChildren()
+el('div','项目科普　/　'+(p.category||'科研项目'),main,'eyebrow')
+document.title=(p.question||p.zh)+' · 杨付乾'
+el('h1',p.question||p.zh,main)
+let meta=el('section','',main,'meta');el('strong',p.zh,meta)
+el('div',[p.fund||p.source,p.period,p.role?'杨付乾（'+p.role+'）':''].filter(Boolean).join('　·　'),meta)
+let article=el('article','',main);article.innerHTML=picture(p)+story(p.story)
+if(safe(p.image)&&p.caption)article.firstChild.after(Object.assign(document.createElement('small'),{textContent:p.caption}))
+if(demo)(article.querySelector('.slot')||article).append(demo)
+let footer=el('footer','',main),box=el('div','',footer)
+el('a','← 全部项目　',box).href='/projects/'
+el('a','在线编辑 ↗',box).href='/admin/#projects/'+encodeURIComponent(id)
+let line=el('p',p.updated?'更新于 '+p.updated+' · ':'',box)
+if(copy)line.append(copy);else el('button','复制链接',line).onclick=()=>prompt('项目网址',location.href)
+if(qr)footer.append(qr)
+for(let [key,name] of [['papers','项目论文'],['patents','项目专利'],['awards','相关荣誉与资助']]){
+ let rows=(await loadData(key)).filter(x=>Array.isArray(x.projects)&&x.projects.includes(id))
+ if(!rows.length)continue
+ let section=el('section','',main,'outputs');footer.before(section);el('h2',name,section)
+ for(let r of rows){
+ let a=el('a',r.title||r.zh,el('p','',section))
+ a.href=r.number?'https://patents.google.com/patent/'+encodeURIComponent(r.number)+'/zh':r.doi?'https://doi.org/'+r.doi:'/#'+key
+ }
+}
+})().catch(console.error)

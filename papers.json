@@ -1,0 +1,209 @@
+[
+  {
+    "year": "2026",
+    "type": "conference",
+    "title": "Absolute Calibration for HF Skywave Massive MIMO Systems Using Multiple Calibration Sources",
+    "authors": "Fuqian Yang, Yutao Wang, Chun Cai, Penghao Cai, Li You, and Xiqi Gao",
+    "venue": "IEEE ICCT"
+  },
+  {
+    "year": "2025",
+    "type": "conference",
+    "title": "Deep unfolding based simplified information geometry approach for massive MIMO-OFDM channel estimation",
+    "authors": "Chun Cai, Fuqian Yang, Jiyuan Yang, Hebing Wu, Jinlin Zhang, and Xiqi Gao",
+    "venue": "IEEE VTC"
+  },
+  {
+    "year": "2025",
+    "type": "conference",
+    "title": "Massive MIMO Statistical CSI Correlation: Measurements and Analyses",
+    "authors": "Fuqian Yang, Chun Cai, Hebing Wu, Jinlin Zhang, Xiao Liang, Xiqi Gao",
+    "venue": "IEEE WCNC"
+  },
+  {
+    "year": "2024",
+    "type": "conference",
+    "title": "Dictionary matrix map in massive MIMO systems",
+    "authors": "Fuqian Yang, Penghao Cai, Chun Cai, Hanyu Zhu, and Xiqi Gao",
+    "venue": "IEEE ICCT"
+  },
+  {
+    "year": "2024",
+    "type": "conference",
+    "title": "Low-latency beam-multiplexing scheme for efficient cell search in massive MIMO systems",
+    "authors": "Yunfei Wang, Fuqian Yang, Jinlin Zhang, and Xiqi Gao",
+    "venue": "IEEE ICCT"
+  },
+  {
+    "year": "2024",
+    "type": "conference",
+    "title": "Blind residual CFO estimation via CNN-enabled EM algorithm",
+    "authors": "P. Cai, Fuqian Yang, Z. Xue, Y. Wang, H. Zhu, and X. Gao",
+    "venue": "IEEE VTC"
+  },
+  {
+    "year": "2021",
+    "type": "conference",
+    "title": "Optimal configuration of intelligent walls for interference management in smart buildings",
+    "authors": "J. Zong, Fuqian Yang, Y. Zhou, H. Qian, and X. Luo",
+    "venue": "IEEE CIC ICCC"
+  },
+  {
+    "year": "2020",
+    "type": "conference",
+    "title": "Optimal query policy and task offloading in dynamic environments",
+    "authors": "J. Zong, Fuqian Yang, and X. Luo",
+    "venue": "IEEE ICC Workshops"
+  },
+  {
+    "year": "2020",
+    "type": "conference",
+    "title": "Global traffic state recovery via local observations with generative adversarial networks",
+    "authors": "M. He, X. Luo, Z. Wang, Fuqian Yang, H. Qian, and C. Hua",
+    "venue": "IEEE ICASSP"
+  },
+  {
+    "year": "2019",
+    "type": "conference",
+    "title": "Task Offloading Strategy and Pricing Scheme in Fog-Enabled Networks",
+    "authors": "Fuqian Yang, P. Cai, H. Qian, and X. Luo",
+    "venue": "IEEE GLOBECOM"
+  },
+  {
+    "year": "2019",
+    "type": "conference",
+    "title": "Uplink pilot allocation in massive MIMO over Gauss–Markov fading channels",
+    "authors": "Fuqian Yang, J. Zong, and X. Luo",
+    "venue": "IEEE VTC"
+  },
+  {
+    "year": "2019",
+    "type": "conference",
+    "title": "JOTE: Joint offloading of task and energy in fog-enabled IoT networks",
+    "authors": "P. Cai, Fuqian Yang, Y. Zhao, H. Qian, and X. Luo",
+    "venue": "IEEE VTC"
+  },
+  {
+    "year": "2018",
+    "type": "conference",
+    "title": "Online optimal task offloading with one-bit feedback",
+    "authors": "S. Zhao, Z. Zhu, Fuqian Yang, and X. Luo",
+    "venue": "IEEE GlobalSIP"
+  },
+  {
+    "year": "2018",
+    "type": "conference",
+    "title": "Optimal task offloading in fog-enabled networks via index policies",
+    "authors": "Fuqian Yang, Z. Zhu, S. Zhao, Y. Yang, and X. Luo",
+    "venue": "IEEE GlobalSIP"
+  },
+  {
+    "year": "2018",
+    "type": "conference",
+    "title": "Optimal Interconnection for Massive MIMO Self-Calibration",
+    "authors": "H. Zhu, Fuqian Yang, Z. Zhu, and X. Luo",
+    "venue": "IEEE ICC"
+  },
+  {
+    "year": "2018",
+    "type": "conference",
+    "title": "How to interconnect for massive MIMO self-calibration?",
+    "authors": "Fuqian Yang, H. Zhu, C. Shen, L. Dai, and X. Luo",
+    "venue": "IEEE ICASSP"
+  },
+  {
+    "year": "2017",
+    "type": "conference",
+    "title": "Massive MIMO performance with timing & frequency errors",
+    "authors": "Fuqian Yang, X. Zhang, P. Cai, and X. Luo",
+    "venue": "IEEE GlobalSIP",
+    "doi": "10.1109/GLOBALSIP.2017.8308646"
+  },
+  {
+    "year": "2017",
+    "type": "conference",
+    "title": "Aligning or not aligning in massive MIMO downlink?",
+    "authors": "P. Cai, Fuqian Yang, X. Zhang, S. Tomasin, and X. Luo",
+    "venue": "IEEE GlobalSIP"
+  },
+  {
+    "year": "2016",
+    "type": "conference",
+    "title": "Pilot decontamination via doppler PSD alignment",
+    "authors": "X. Luo, X. Zhang, P. Cai, and Fuqian Yang",
+    "venue": "IEEE GlobalSIP"
+  },
+  {
+    "year": "2026",
+    "type": "journal",
+    "title": "Absolute calibration in massive MIMO systems: Analysis of errors and SNR requirements",
+    "authors": "Fuqian Yang, J. Zhang, Y. Wang, Chun Cai, H. Wu, and X. Gao",
+    "venue": "Digital Communications and Networks"
+  },
+  {
+    "year": "2026",
+    "type": "journal",
+    "title": "Sparsified calibration: ensuring channel sparsity in massive MIMO systems",
+    "authors": "Fuqian Yang, C. Cai, Z. Xue, Y. Wang, H. Zhu, and X. Gao",
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "doi": "10.1109/TVT.2026.3669604"
+  },
+  {
+    "year": "2025",
+    "type": "journal",
+    "title": "Expectation-Maximization Based Information Geometry Approach for Massive MIMO-OFDM Channel Estimation",
+    "authors": "C. Cai, J. Yang, Fuqian Yang, and X. Gao",
+    "venue": "IEEE Transactions on Communications"
+  },
+  {
+    "year": "2025",
+    "type": "journal",
+    "title": "Windowed information geometry approach for low-complexity channel estimation in massive MIMO-OFDM systems",
+    "authors": "C. Cai, J. Yang, Fuqian Yang, H. Wu, and X. Gao",
+    "venue": "IEEE Transactions on Wireless Communications"
+  },
+  {
+    "year": "2021",
+    "type": "journal",
+    "title": "Intelligent traffic network control in the era of internet of vehicles",
+    "authors": "H. Zhu, Z. Wang, Fuqian Yang, Y. Zhou, and X. Luo",
+    "venue": "IEEE Transactions on Vehicular Technology"
+  },
+  {
+    "year": "2020",
+    "type": "journal",
+    "title": "Three-dimensional channel power spectrum extraction in massive MIMO for industrial IoT",
+    "authors": "X. Luo, H. Zhu, and Fuqian Yang",
+    "venue": "IEEE Internet of Things Journal"
+  },
+  {
+    "year": "2020",
+    "type": "journal",
+    "title": "JOTE: Joint offloading of tasks and energy in fog-enabled IoT networks",
+    "authors": "P. Cai, Fuqian Yang, J. Wang, X. Wu, Y. Yang, and X. Luo",
+    "venue": "IEEE Internet of Things Journal"
+  },
+  {
+    "year": "2020",
+    "type": "journal",
+    "title": "A restless MAB-based index policy for UL pilot allocation in massive MIMO over Gauss–Markov fading channels",
+    "authors": "Fuqian Yang and X. Luo",
+    "venue": "IEEE Transactions on Vehicular Technology"
+  },
+  {
+    "year": "2019",
+    "type": "journal",
+    "title": "Massive MIMO self-calibration: Optimal interconnection for full calibration",
+    "authors": "X. Luo, Fuqian Yang, and H. Zhu",
+    "venue": "IEEE Transactions on Vehicular Technology",
+    "doi": "10.1109/TVT.2019.2941544"
+  },
+  {
+    "year": "2018",
+    "type": "journal",
+    "title": "Pilot contamination in massive MIMO induced by timing and frequency errors",
+    "authors": "Fuqian Yang, P. Cai, H. Qian, and X. Luo",
+    "venue": "IEEE Transactions on Wireless Communications",
+    "doi": "10.1109/TWC.2018.2825982"
+  }
+]

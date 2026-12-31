@@ -1,0 +1,86 @@
+media:
+  input: media
+  output: /media
+content:
+  - name: papers
+    label: 论文
+    type: file
+    path: papers.json
+    list: true
+    fields:
+      - {"name":"title","label":"论文标题","type":"string","required":true}
+      - {"name":"doi","label":"DOI（10. 开头）","type":"string","required":false}
+      - {"name":"authors","label":"作者","type":"string","required":true}
+      - {"name":"venue","label":"期刊或会议、卷期及页码","type":"string","required":true}
+      - {"name":"year","label":"年份","type":"string","required":true}
+      - {"name":"type","label":"论文类型","type":"select","required":true,"options":{"values":[{"value":"journal","label":"期刊"},{"value":"conference","label":"会议"}]}}
+      - {"name":"pdf","label":"公开全文链接","type":"string","required":false}
+      - {"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}
+  - name: patents
+    label: 专利
+    type: file
+    path: patents.json
+    list: true
+    fields:
+      - {"name":"title","label":"专利名称","type":"string","required":true}
+      - {"name":"number","label":"公开或授权公告号","type":"string","required":true}
+      - {"name":"authors","label":"发明人","type":"string","required":true}
+      - {"name":"date","label":"公开或授权公告日（年.月.日）","type":"string","required":true}
+      - {"name":"status","label":"法律状态","type":"select","required":true,"options":{"values":[{"value":"application","label":"申请已公开"},{"value":"grant","label":"已授权"}]}}
+      - {"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}
+  - name: projects
+    label: 科研项目与科普
+    type: file
+    path: projects.json
+    list: true
+    fields:
+      - {"name":"zh","label":"中文名称","type":"string","required":true}
+      - {"name":"slug","label":"唯一网址标识（英文、数字或短横线，发布后保持不变）","type":"string","required":true}
+      - {"name":"period","label":"执行时间","type":"string","required":false}
+      - {"name":"source","label":"资助来源与编号","type":"string","required":false}
+      - {"name":"role","label":"本人角色","type":"string","required":false}
+      - {"name":"en","label":"英文名称","type":"string","required":false}
+      - {"name":"sourceEn","label":"英文来源","type":"string","required":false}
+      - {"name":"roleEn","label":"英文角色","type":"string","required":false}
+      - {"name":"category","label":"研究方向","type":"string","required":false}
+      - {"name":"fund","label":"科普页资助全称与编号（留空沿用资助来源）","type":"string","required":false}
+      - {"name":"question","label":"科普标题","type":"string","required":false}
+      - {"name":"story","label":"科普正文（空行分段，## 小标题，保留已有的 [互动演示]）","type":"text","required":false}
+      - {"name":"image","label":"科普配图","type":"image","required":false}
+      - {"name":"caption","label":"图片说明","type":"string","required":false}
+      - {"name":"updated","label":"更新日期（YYYY-MM-DD）","type":"string","required":false}
+  - name: awards
+    label: 荣誉与资助
+    type: file
+    path: awards.json
+    list: true
+    fields:
+      - {"name":"zh","label":"中文名称","type":"string","required":true}
+      - {"name":"year","label":"年份","type":"string","required":true}
+      - {"name":"en","label":"英文名称","type":"string","required":false}
+      - {"name":"projects","label":"关联项目编号或标识（每项一个）","type":"string","required":false,"list":true}
+  - name: research
+    label: 研究领域
+    type: file
+    path: research.json
+    list: true
+    fields:
+      - {"name":"zh","label":"中文名称","type":"string","required":true}
+      - {"name":"en","label":"英文名称","type":"string","required":false}
+      - {"name":"q","label":"科普问题","type":"string","required":true}
+      - {"name":"body","label":"通俗解答","type":"text","required":false}
+      - {"name":"qEn","label":"英文问题","type":"string","required":false}
+      - {"name":"bodyEn","label":"英文解答","type":"text","required":false}
+      - {"name":"keyword","label":"相关论文检索词","type":"string","required":false}
+  - name: profile
+    label: 个人资料
+    type: file
+    path: profile.json
+    fields:
+      - {"name":"job","label":"单位与职称","type":"string","required":true}
+      - {"name":"jobEn","label":"英文单位与职称","type":"string","required":false}
+      - {"name":"zh","label":"个人介绍","type":"text","required":false}
+      - {"name":"en","label":"英文介绍","type":"text","required":false}
+      - {"name":"scholar","label":"Google 学术网址","type":"string","required":true}
+      - {"name":"photo","label":"个人照片","type":"image","required":false}
+      - {"name":"history","label":"教育与工作经历","type":"object","required":false,"list":true,"fields":[{"name":"zh","label":"中文经历","type":"string","required":true},{"name":"en","label":"英文经历","type":"string","required":false}]}

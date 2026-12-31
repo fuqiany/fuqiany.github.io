@@ -33,24 +33,24 @@ section.wrap{padding:48px 0 54px}h2{margin:0;font-size:30px}.grid{display:grid;g
 <div class="toolbar"><select id="kind"></select><select id="years"></select><input type="search" id="search"></div>
 <div id="count" role="status"></div><div id="results"></div><div id="more"></div>
 </section></div></main>
-<footer class="wrap"><span>© Fuqian Yang · Purple Mountain Laboratories</span><a href="#home" id="back"></a></footer>
+<footer class="wrap"><span>© Fuqian Yang · Purple Mountain Laboratories</span><a href="/admin/">内容管理</a><a href="#home" id="back"></a></footer>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let en=false,tab='papers',limit=6;
-const t=(zh,eng)=>en?eng:zh;
+const t=(zh,eng)=>en?(eng||zh):zh;
 const names={papers:['论文','Papers'],patents:['专利','Patents'],projects:['项目','Projects'],awards:['荣誉与资助','Honors']};
 const categories={journal:['期刊','Journal'],conference:['会议','Conference'],grant:['授权','Granted'],application:['公开申请','Published applications']};
 const keys=Object.keys(names);
 const year=r=>String(r.year||r.date||r.period||'').slice(0,4);
-const kind=r=>r.type||(r.number?(r.number.endsWith('B')?'grant':'application'):'');
+const kind=r=>r.status||r.type||(r.number?(r.number.endsWith('B')?'grant':'application'):'');
 const authors=r=>esc(r.authors).replace(/Fuqian Yang|杨付乾/g,'<b>$&</b>');
 const label=k=>t(...names[k]);
 function render(){
  document.documentElement.lang=en?'en':'zh-CN';
  $('language').textContent=t('English','中文');
  $('menu').innerHTML='<a href="#home">'+t('首页','Home')+'</a><a href="#research">'+t('研究领域','Research')+'</a><a href="/projects/">'+t('项目科普','Stories')+'</a>'+keys.map(k=>'<a href="#'+k+'">'+label(k)+'</a>').join('');
- $('intro').innerHTML='<div class="label">WIRELESS COMMUNICATIONS</div><h1>'+t('杨付乾','Fuqian Yang')+'</h1><div class="other">'+t('Fuqian Yang','杨付乾')+'</div><h3>'+esc(t(profile.job,profile.jobEn))+'</h3><p>'+esc(t(profile.zh,profile.en))+'</p><div class="links"><a class="cta" href="#papers">'+t('浏览成果 ↓','View work ↓')+'</a><a href="'+esc(profile.scholar)+'">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div><details><summary>'+t('教育与工作经历','Education and experience')+'</summary>'+profile.history.map(h=>'<p>'+esc(t(...h))+'</p>').join('')+'</details>';
+ $('intro').innerHTML=(safe(profile.photo)?'<img style="width:98px;height:98px;object-fit:cover;border-radius:50%" alt="杨付乾" src="'+esc(profile.photo)+'">':'')+'<div class="label">WIRELESS COMMUNICATIONS</div><h1>'+t('杨付乾','Fuqian Yang')+'</h1><div class="other">'+t('Fuqian Yang','杨付乾')+'</div><h3>'+esc(t(profile.job,profile.jobEn))+'</h3><p>'+esc(t(profile.zh,profile.en))+'</p><div class="links"><a class="cta" href="#papers">'+t('浏览成果 ↓','View work ↓')+'</a><a href="'+esc(profile.scholar)+'">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div><details><summary>'+t('教育与工作经历','Education and experience')+'</summary>'+(profile.history||[]).map(h=>'<p>'+esc(t(h.zh,h.en))+'</p>').join('')+'</details>';
  $('scholar').href=profile.scholar;
  $('stats').innerHTML=keys.map(k=>'<a href="#'+k+'"><b>'+data[k].length+'</b>'+label(k)+'</a>').join('');
  $('heading').textContent=t('研究领域 · 科普','Research explained');
@@ -85,9 +85,9 @@ function entry(r){
  title=r.title;desc=authors(r);info=t(...categories[kind(r)])+' · '+r.number;
  link='https://patents.google.com/patent/'+r.number+'/'+t('zh','en');action=t('专利详情','Patent');
  }else{
- title=t(r.zh,r.en);if(tab==='projects'){info=t(r.source,r.sourceEn);desc=esc(t(r.role,r.roleEn));if(r.slug){link="/projects/"+r.slug+"/";action=t("项目科普","Read in Chinese")}}
+ title=t(r.zh,r.en);if(tab==='projects'){info=t(r.source,r.sourceEn);desc=esc(t(r.role,r.roleEn));if(r.slug){link=projectLink(r.slug);action=t("项目科普","Read in Chinese")}}
  }
- return '<div class="entry"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong>'+(desc?'<small>'+desc+'</small>':'')+(info?'<em>'+esc(info)+'</em>':'')+'</div>'+(link?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+action+' ↗</a>':'')+'</div>';
+ return '<div class="entry"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong>'+(safe(r.pdf)?' <a href="'+esc(r.pdf)+'">PDF ↗</a>':'')+(desc?'<small>'+desc+'</small>':'')+(info?'<em>'+esc(info)+'</em>':'')+'</div>'+(link?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+action+' ↗</a>':'')+'</div>';
 }
 function list(){
  const q=$('search').value.trim().toLowerCase(),y=$('years').value,c=$('kind').value;
@@ -128,121 +128,20 @@ function landscape(){
 // 每个栏目可复制一整行 {...}, 再修改各字段。保留英文逗号、双引号。
 // 论文 type 为 journal 或 conference，doi 可省略。专利仅收录已公开条目。
 // 项目与荣誉无日期可留空。科普 keyword 填写可在论文题目中检索到的词。
-const profile = {
-  "job": "紫金山实验室 · 普适通信研究中心 · 副研究员",
-  "jobEn": "Associate Research Fellow · Purple Mountain Laboratories",
-  "zh": "我研究 5G/6G 无线通信、大规模 MIMO、短波移动通信与边缘计算。通过搭建多通道收发系统和开展外场测量，我希望弄清如何让多根天线协同工作，让更多用户共享有限的无线频谱。",
-  "en": "I study 5G/6G wireless systems, massive MIMO, HF mobile communications and edge computing. I build multichannel radios and conduct field measurements to understand how antenna arrays can help more users share the radio spectrum.",
-  "scholar": "https://scholar.google.com/citations?user=KFZcjIgAAAAJ&hl=zh-CN&oi=sra",
-  "history": [
-    [
-      "2020 年至今 · 紫金山实验室普适通信研究中心，无线通信研究。",
-      "Since 2020 · Wireless communications research, Purple Mountain Laboratories."
-    ],
-    [
-      "2020 年 · 中国科学院上海微系统与信息技术研究所，通信与信息系统博士。",
-      "2020 · PhD in Communications and Information Systems, Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences."
-    ],
-    [
-      "2015 年 · 西南交通大学，通信工程学士。",
-      "2015 · BE in Communication Engineering, Southwest Jiaotong University."
-    ],
-    [
-      "2013–2014 年 · 德国慕尼黑工业大学，国家留学基金委资助交流。",
-      "2013–2014 · CSC exchange, Technical University of Munich."
-    ]
-  ]
-};
-const data = {
-  papers: [
-    {"year":2026,"type":"conference","title":"Absolute Calibration for HF Skywave Massive MIMO Systems Using Multiple Calibration Sources","authors":"Fuqian Yang, Yutao Wang, Chun Cai, Penghao Cai, Li You, and Xiqi Gao","venue":"IEEE ICCT"},
-    {"year":2025,"type":"conference","title":"Deep unfolding based simplified information geometry approach for massive MIMO-OFDM channel estimation","authors":"Chun Cai, Fuqian Yang, Jiyuan Yang, Hebing Wu, Jinlin Zhang, and Xiqi Gao","venue":"IEEE VTC"},
-    {"year":2025,"type":"conference","title":"Massive MIMO Statistical CSI Correlation: Measurements and Analyses","authors":"Fuqian Yang, Chun Cai, Hebing Wu, Jinlin Zhang, Xiao Liang, Xiqi Gao","venue":"IEEE WCNC"},
-    {"year":2024,"type":"conference","title":"Dictionary matrix map in massive MIMO systems","authors":"Fuqian Yang, Penghao Cai, Chun Cai, Hanyu Zhu, and Xiqi Gao","venue":"IEEE ICCT"},
-    {"year":2024,"type":"conference","title":"Low-latency beam-multiplexing scheme for efficient cell search in massive MIMO systems","authors":"Yunfei Wang, Fuqian Yang, Jinlin Zhang, and Xiqi Gao","venue":"IEEE ICCT"},
-    {"year":2024,"type":"conference","title":"Blind residual CFO estimation via CNN-enabled EM algorithm","authors":"P. Cai, Fuqian Yang, Z. Xue, Y. Wang, H. Zhu, and X. Gao","venue":"IEEE VTC"},
-    {"year":2021,"type":"conference","title":"Optimal configuration of intelligent walls for interference management in smart buildings","authors":"J. Zong, Fuqian Yang, Y. Zhou, H. Qian, and X. Luo","venue":"IEEE CIC ICCC"},
-    {"year":2020,"type":"conference","title":"Optimal query policy and task offloading in dynamic environments","authors":"J. Zong, Fuqian Yang, and X. Luo","venue":"IEEE ICC Workshops"},
-    {"year":2020,"type":"conference","title":"Global traffic state recovery via local observations with generative adversarial networks","authors":"M. He, X. Luo, Z. Wang, Fuqian Yang, H. Qian, and C. Hua","venue":"IEEE ICASSP"},
-    {"year":2019,"type":"conference","title":"Task Offloading Strategy and Pricing Scheme in Fog-Enabled Networks","authors":"Fuqian Yang, P. Cai, H. Qian, and X. Luo","venue":"IEEE GLOBECOM"},
-    {"year":2019,"type":"conference","title":"Uplink pilot allocation in massive MIMO over Gauss–Markov fading channels","authors":"Fuqian Yang, J. Zong, and X. Luo","venue":"IEEE VTC"},
-    {"year":2019,"type":"conference","title":"JOTE: Joint offloading of task and energy in fog-enabled IoT networks","authors":"P. Cai, Fuqian Yang, Y. Zhao, H. Qian, and X. Luo","venue":"IEEE VTC"},
-    {"year":2018,"type":"conference","title":"Online optimal task offloading with one-bit feedback","authors":"S. Zhao, Z. Zhu, Fuqian Yang, and X. Luo","venue":"IEEE GlobalSIP"},
-    {"year":2018,"type":"conference","title":"Optimal task offloading in fog-enabled networks via index policies","authors":"Fuqian Yang, Z. Zhu, S. Zhao, Y. Yang, and X. Luo","venue":"IEEE GlobalSIP"},
-    {"year":2018,"type":"conference","title":"Optimal Interconnection for Massive MIMO Self-Calibration","authors":"H. Zhu, Fuqian Yang, Z. Zhu, and X. Luo","venue":"IEEE ICC"},
-    {"year":2018,"type":"conference","title":"How to interconnect for massive MIMO self-calibration?","authors":"Fuqian Yang, H. Zhu, C. Shen, L. Dai, and X. Luo","venue":"IEEE ICASSP"},
-    {"year":2017,"type":"conference","title":"Massive MIMO performance with timing & frequency errors","authors":"Fuqian Yang, X. Zhang, P. Cai, and X. Luo","venue":"IEEE GlobalSIP","doi":"10.1109/GLOBALSIP.2017.8308646"},
-    {"year":2017,"type":"conference","title":"Aligning or not aligning in massive MIMO downlink?","authors":"P. Cai, Fuqian Yang, X. Zhang, S. Tomasin, and X. Luo","venue":"IEEE GlobalSIP"},
-    {"year":2016,"type":"conference","title":"Pilot decontamination via doppler PSD alignment","authors":"X. Luo, X. Zhang, P. Cai, and Fuqian Yang","venue":"IEEE GlobalSIP"},
-    {"year":2026,"type":"journal","title":"Absolute calibration in massive MIMO systems: Analysis of errors and SNR requirements","authors":"Fuqian Yang, J. Zhang, Y. Wang, Chun Cai, H. Wu, and X. Gao","venue":"Digital Communications and Networks"},
-    {"year":2026,"type":"journal","title":"Sparsified calibration: ensuring channel sparsity in massive MIMO systems","authors":"Fuqian Yang, C. Cai, Z. Xue, Y. Wang, H. Zhu, and X. Gao","venue":"IEEE Transactions on Vehicular Technology","doi":"10.1109/TVT.2026.3669604"},
-    {"year":2025,"type":"journal","title":"Expectation-Maximization Based Information Geometry Approach for Massive MIMO-OFDM Channel Estimation","authors":"C. Cai, J. Yang, Fuqian Yang, and X. Gao","venue":"IEEE Transactions on Communications"},
-    {"year":2025,"type":"journal","title":"Windowed information geometry approach for low-complexity channel estimation in massive MIMO-OFDM systems","authors":"C. Cai, J. Yang, Fuqian Yang, H. Wu, and X. Gao","venue":"IEEE Transactions on Wireless Communications"},
-    {"year":2021,"type":"journal","title":"Intelligent traffic network control in the era of internet of vehicles","authors":"H. Zhu, Z. Wang, Fuqian Yang, Y. Zhou, and X. Luo","venue":"IEEE Transactions on Vehicular Technology"},
-    {"year":2020,"type":"journal","title":"Three-dimensional channel power spectrum extraction in massive MIMO for industrial IoT","authors":"X. Luo, H. Zhu, and Fuqian Yang","venue":"IEEE Internet of Things Journal"},
-    {"year":2020,"type":"journal","title":"JOTE: Joint offloading of tasks and energy in fog-enabled IoT networks","authors":"P. Cai, Fuqian Yang, J. Wang, X. Wu, Y. Yang, and X. Luo","venue":"IEEE Internet of Things Journal"},
-    {"year":2020,"type":"journal","title":"A restless MAB-based index policy for UL pilot allocation in massive MIMO over Gauss–Markov fading channels","authors":"Fuqian Yang and X. Luo","venue":"IEEE Transactions on Vehicular Technology"},
-    {"year":2019,"type":"journal","title":"Massive MIMO self-calibration: Optimal interconnection for full calibration","authors":"X. Luo, Fuqian Yang, and H. Zhu","venue":"IEEE Transactions on Vehicular Technology","doi":"10.1109/TVT.2019.2941544"},
-    {"year":2018,"type":"journal","title":"Pilot contamination in massive MIMO induced by timing and frequency errors","authors":"Fuqian Yang, P. Cai, H. Qian, and X. Luo","venue":"IEEE Transactions on Wireless Communications","doi":"10.1109/TWC.2018.2825982"},
-  ],
-  patents: [
-    {"date":"2026.12.15","number":"CN119484209B","title":"基于加窗的信息几何信道估计方法、装置、设备、介质及产品","authors":"蔡春，杨付乾，高西奇"},
-    {"date":"2026.09.11","number":"CN122740857A","title":"一种大规模多输入多输出短波通信系统非对称自主选频方法、装置及设备","authors":"蔡朋浩，朱晗宇，杨付乾，王玉桃，陈茜茜，朱峰，万福，高西奇"},
-    {"date":"2026.08.28","number":"CN119484210B","title":"一种信道估计方法、装置、电子设备、存储介质和程序","authors":"蔡春，杨付乾，高西奇"},
-    {"date":"2026.08.14","number":"CN122578396A","title":"OFDM信号峰均比降低方法、设备、程序产品及存储介质","authors":"王玉桃，杨付乾，薛志鹏，万福，高西奇"},
-    {"date":"2026.03.24","number":"CN121036842B","title":"卫星通信的波束指向校准方法以及装置","authors":"朱峰，汪云飞，杨付乾，李佳璐，万福，高西奇"},
-    {"date":"2026.03.17","number":"CN115865162B","title":"天线通道校正方法、装置、设备和存储介质","authors":"王玉桃，杨付乾，高西奇"},
-    {"date":"2026.02.10","number":"CN121508590A","title":"大规模多输入多输出短波通信自主选频方法、装置及设备","authors":"杨付乾，蔡朋浩，王玉桃，朱峰，万福，高西奇"},
-    {"date":"2026.01.09","number":"CN121308813A","title":"卫星移动通信测试系统、方法、装置、设备、介质及程序","authors":"朱峰，杨付乾，李佳璐，黄莉，万福，高西奇"},
-    {"date":"2025.10.28","number":"CN119402108B","title":"天线阵列的互耦系数确定方法、装置、设备及程序产品","authors":"王玉桃，李炎红，杨付乾，张培欣，高西奇"},
-    {"date":"2025.10.10","number":"CN116319231B","title":"频偏导致的QAM星座图旋转估计方法、存储介质及设备","authors":"王玉桃，杨付乾，蔡朋浩"},
-    {"date":"2025.09.16","number":"CN119583261B","title":"一种信道评估方法及相关装置","authors":"蔡春，杨付乾，高西奇"},
-    {"date":"2025.08.01","number":"CN115664907B","title":"MU-MIMO模式上行信道的频偏估计方法、装置、设备及介质","authors":"王玉桃，杨付乾"},
-    {"date":"2025.07.25","number":"CN120378023A","title":"基站校正方法、电子设备、程序产品及存储介质","authors":"杨付乾，王玉桃，蔡春，朱晗宇，高西奇"},
-    {"date":"2025.05.27","number":"CN120049904A","title":"一种接收机的信号处理方法、系统、设备、介质及产品","authors":"朱晗宇，杨付乾，高西奇"},
-    {"date":"2025.01.03","number":"CN119254285A","title":"一种目标感知方法、装置、设备、介质及产品","authors":"王玉桃，杨付乾，薛志鹏，蔡朋浩"},
-    {"date":"2024.11.05","number":"CN118900147A","title":"一种终端定位方法、装置、设备、存储介质及产品","authors":"徐贵州，杨付乾，高西奇，万福"},
-    {"date":"2024.10.18","number":"CN118801935A","title":"一种多入多出系统中的稀疏校正方法、装置、设备及介质","authors":"杨付乾，薛志鹏，王玉桃，蔡春，高西奇"},
-    {"date":"2024.08.09","number":"CN118474858A","title":"一种位置确定方法、装置、设备、介质及产品","authors":"杨付乾，蔡春，王玉桃，薛志鹏，高西奇"},
-    {"date":"2024.07.09","number":"CN118316486A","title":"信道知识地图构建方法、装置、设备、介质和程序产品","authors":"杨付乾，王玉桃，蔡春，高西奇"},
-    {"date":"2024.04.05","number":"CN117834369A","title":"QAM信号的偏差估计方法、装置、设备及存储介质","authors":"王玉桃，杨付乾，蔡朋浩，高西奇"},
-    {"date":"2024.03.01","number":"CN117639965A","title":"多通道校正方法、装置、电子设备及存储介质","authors":"王玉桃，杨付乾"},
-    {"date":"2021.08.27","number":"CN110021168B","title":"一种车联网下实现实时智能交通管理的分级决策方法","authors":"罗喜良，杨付乾"},
-  ],
-  projects: [
-    {"period":"2027–2030","zh":"大规模 MIMO 天波超视距通信理论与技术研究","en":"Theory and techniques for beyond-line-of-sight skywave massive MIMO","source":"区域创新发展联合基金重点支持项目 · U26A2026","sourceEn":"NSFC Regional Innovation Joint Fund · U26A2026","role":"课题负责人","roleEn":"Subproject lead","slug":"U26A2026"},
-    {"period":"2025–2027","zh":"大规模MIMO卫星移动通信技术及试验系统研发","en":"Massive MIMO satellite mobile communications and testbed development","source":"省重大专项","sourceEn":"Provincial major project","role":"骨干科研人员","roleEn":"Key researcher","slug":"satellite-mimo"},
-    {"period":"2024–2026","zh":"短波天波大规模MIMO系统绝对校正技术研究","en":"Absolute calibration for HF skywave massive MIMO systems","source":"国家自然科学基金青年科学基金项目 · 62301363","sourceEn":"NSFC Young Scientists Fund · 62301363","role":"主持","roleEn":"Principal investigator","slug":"62301363"},
-    {"period":"2023–2024","zh":"大维信道长时信息与位置映射关系的实测评估","en":"Measuring the relationship between location and long-term channel statistics","source":"东南大学–华为无线通信联合实验室","sourceEn":"Southeast University–Huawei Joint Lab","role":"骨干参与","roleEn":"Key contributor","slug":"channel-map"},
-    {"period":"2021–2023","zh":"演进中的移动通信技术——6G高频无线系统与关键器件","en":"High-frequency 6G radio systems and key components","source":"国家实验室项目","sourceEn":"National laboratory project","role":"参与","roleEn":"Participant","slug":"6g-radio"},
-    {"period":"2021–2023","zh":"B5G/6G移动通信系统与关键技术","en":"B5G/6G mobile systems and key technologies","source":"自立项目","sourceEn":"Internal project","role":"参与","roleEn":"Participant","slug":"b5g"},
-    {"period":"2020–2023","zh":"车联网云雾计算协同理论和算法研究","en":"Cloud–fog collaboration for connected vehicles","source":"国家自然科学基金面上项目 · 61971286","sourceEn":"NSFC General Program · 61971286","role":"参与","roleEn":"Participant","slug":"61971286"},
-    {"period":"2019–2020","zh":"天地融合大规模无线移动通信","en":"Integrated space–terrestrial wireless mobile communications","source":"自立项目","sourceEn":"Internal project","role":"参与","roleEn":"Participant","slug":"space-ground"},
-    {"period":"2017–2019","zh":"广播信道容量区域的Marton内界最优性分析","en":"Optimality of Marton’s inner bound for broadcast channels","source":"国家自然科学基金青年科学基金项目 · 61601288","sourceEn":"NSFC Young Scientists Fund · 61601288","role":"参与","roleEn":"Participant","slug":"61601288"},
-    {"period":"","zh":"大规模无线通信物理层基础理论与技术","en":"Physical-layer theory and techniques for large-scale wireless communications","source":"国家重点研发计划 · 2018YFB1801100","sourceEn":"National Key R&D Program · 2018YFB1801100","role":"","roleEn":"","slug":"2018YFB1801100"},
-    {"period":"","zh":"天地融合卫星移动通信技术基础","en":"Foundations of integrated terrestrial and satellite mobile communications","source":"江苏省前沿引领技术基础研究专项 · BK20192002","sourceEn":"Jiangsu Frontier Research Program · BK20192002","role":"","roleEn":"","slug":"BK20192002"},
-  ],
-  awards: [
-    {"year":"2025","zh":"紫金山实验室普适通信研究中心优秀员工","en":"Outstanding Employee, Research Center for Ubiquitous Communications"},
-    {"year":"2021","zh":"江苏省双创博士","en":"Jiangsu Innovation and Entrepreneurship Doctoral Talent Program"},
-    {"year":"2021","zh":"江宁区高层次创新人才计划（企业创新类）","en":"Jiangning High-Level Innovation Talent Program · Enterprise Innovation"},
-    {"year":"2021","zh":"紫金山实验室年度优秀员工","en":"Outstanding Employee, Purple Mountain Laboratories"},
-    {"year":"2018","zh":"IEEE GlobalSIP 参会旅行资助 · 美国阿纳海姆","en":"IEEE GlobalSIP Travel Grant · Anaheim, USA"},
-    {"year":"2018","zh":"上海科技大学三好学生（2017–2018 学年）","en":"Merit Student, ShanghaiTech University, 2017–2018"},
-    {"year":"","zh":"全国数学建模比赛省一等奖","en":"Provincial First Prize, National Mathematical Modeling Competition"},
-    {"year":"","zh":"国家励志奖学金","en":"National Encouragement Scholarship"},
-    {"year":"","zh":"国家留学基金管理委员会（CSC）资助","en":"China Scholarship Council funding"},
-  ],
-  research: [
-    {"zh":"短波天波通信","en":"HF skywave","q":"短波怎样越过地平线？","qEn":"How can radio reach beyond the horizon?","body":"部分短波信号进入高空电离层后会逐渐弯向地面，到达视线以外。电离层随昼夜变化，同一频率早晨能通，傍晚可能就不稳定。我们用多根天线记录不同方向的回波，研究何时选频、哪些用户可以共用同一频率。","bodyEn":"The ionosphere can bend HF signals back toward Earth. As it changes through the day, a frequency that works in the morning may fade by dusk. We measure incoming waves with multiple antennas to study frequency selection and when users can share a channel.","keyword":"skywave"},
-    {"zh":"大规模 MIMO 校准","en":"Array calibration","q":"为什么天线越多，越需要校准？","qEn":"Why calibrate a large antenna array?","body":"同一束电波到达不同天线的时间略有差别，接收电路也会额外引入偏差。如果把电路误差当成传播差异，基站就可能判断错方向。我们研究如何利用已知信号估计每条通道的偏差，让阵列对准目标。","bodyEn":"A wave reaches each antenna at a slightly different time. Electronics add delays of their own. If we confuse the two, a beam can point in the wrong direction. Reference signals help us measure and correct these errors.","keyword":"calibration"},
-    {"zh":"5G / 6G 无线系统","en":"5G / 6G systems","q":"基站如何听清同时说话的用户？","qEn":"How can a base station tell users apart?","body":"手机发送一段基站认识的信号，叫作导频。基站比较它在各根天线上的变化，估计每名用户的传播路径。路径差异足够大时，就有机会分离同频信号。我们的研究关注导频如何分配，以及时钟偏差怎样影响识别。","bodyEn":"Phones transmit known signals called pilots. By comparing them across antennas, a base station can estimate each user’s channel. Distinct channels help separate simultaneous transmissions. We study pilot assignment and the effects of imperfect clocks.","keyword":"pilot"},
-    {"zh":"边缘计算","en":"Edge computing","q":"手机上的任务应该交给谁算？","qEn":"Where should a phone run a task?","body":"手机处理一帧图像需要耗电，传到附近服务器则需要上传和排队。网络拥堵时，服务器即使算得快，结果也可能回来得更晚。我们研究如何结合信道状态、负载与能耗，动态决定在哪里计算。","bodyEn":"Processing a frame on a phone costs battery power. Sending it to a nearby server adds transmission and queueing delays. We study how changing radio conditions, workload and energy use affect that choice.","keyword":"offloading"},
-  ],
-};
+const originals=["U26A2026","satellite-mimo","62301363","channel-map","6g-radio","b5g","61971286","space-ground","61601288","2018YFB1801100","BK20192002"];
+function projectLink(s){return originals.includes(s)?'/projects/'+s+'/':'/projects/?id='+encodeURIComponent(s)}
+function safe(u){return /^(https?:\/\/|\/[^/\\])/i.test(u||'')?u:''}
+async function loadData(k){const r=await fetch('/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
+async function start(){
+const [profile,...rows]=await Promise.all(['profile',...keys,'research'].map(loadData));
+data=Object.fromEntries([...keys,'research'].map((k,i)=>[k,rows[i]||[]]));
+window.profile=profile;profile.scholar=safe(profile.scholar);
 landscape();
 render();
 if(keys.includes(location.hash.slice(1)))select(location.hash.slice(1));
+}
+let data;
+start().catch(()=>{$('intro').textContent='资料加载失败，请刷新或稍后重试。'});
 </script>
 </body>
 </html>
