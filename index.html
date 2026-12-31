@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://fuqiany.github.io/"><title>杨付乾 · Fuqian Yang | Wireless Communications</title>
+<meta name="description" content="杨付乾 Fuqian Yang — 短波天波通信、大规模 MIMO 阵列校准与无线通信实验系统。">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:#fafaf6;color:#102f32;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif;--green:#076e65;--line:#cddad4}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,button:hover{color:var(--green)}button{font:inherit;border:0;background:none}header{position:sticky;top:0;z-index:4;background:#fafaf6f5;border-bottom:1px solid var(--line)}.wrap{width:min(1140px,88%);margin:auto}.bar,nav,.brand,.links,footer,.row{display:flex;align-items:center}.bar,footer,.row{justify-content:space-between}.bar{height:78px}.brand{font:bold 23px Georgia;gap:10px}.brand svg{width:36px;stroke:var(--green);stroke-width:3.4;stroke-linecap:round}nav{gap:34px;font-size:15px}nav a{padding:6px 0;border-bottom:2px solid transparent}nav a.on{color:var(--green);border-color:currentColor}#lang{border:1px solid #9db6ad;border-radius:6px;padding:3px 13px;font-size:14px}.hero{position:relative;overflow:hidden;background:linear-gradient(#fafaf6,#e7f0e9);border-bottom:1px solid var(--line)}.intro{position:relative;width:49%;padding:96px 0 114px;z-index:1}.over{font:bold 12px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--green);display:flex;align-items:center;gap:13px}.over:before{content:"";width:34px;height:2px;background:currentColor}h1{font-size:clamp(56px,5.7vw,86px);line-height:1.2;letter-spacing:4px;margin:21px 0 2px}.sub{font:italic 37px Georgia;color:#35736e}p{color:#435f60;line-height:1.9}.intro p{font-size:18px;max-width:475px;margin:25px 0 32px}.links{gap:23px;flex-wrap:wrap;font-size:15px}.primary{background:var(--green);color:white;padding:12px 22px;border-radius:7px}.primary:hover{background:#105451;color:white}.links a:hover,.row a:hover{text-decoration:underline;text-underline-offset:5px}#art{position:absolute;right:0;bottom:0;width:65%;height:100%;max-width:860px;mask-image:linear-gradient(90deg,transparent,#000 31%)}section.wrap{padding:70px 0 56px}h2{font-size:32px;margin:0 0 30px;letter-spacing:1px}h2 small{color:#537570;letter-spacing:2px;font:13px Consolas,monospace;margin-left:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px}article{border-top:1px solid #9eb8ae;padding-top:24px}article svg{stroke:var(--green);fill:none;width:48px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h3{font-size:21px;margin:12px 0 7px}article p{margin:0}.tint{background:#eef3ee}.paper{display:grid;grid-template-columns:85px 1fr 45px;gap:14px;padding:26px 0;border-top:1px solid var(--line);color:#476260;font-size:15px}.paper strong{display:block;font: bold 22px/1.35 Georgia;color:#153c3c;margin-bottom:7px}.paper:hover strong{color:var(--green);text-decoration:underline}.paper em{display:block;color:#147269}.paper span:first-child,.arrow{font:22px Georgia;color:var(--green)}.arrow{text-align:right}.row a{color:var(--green)}footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px}html[lang=en] h1{font: bold clamp(43px,5vw,76px)/1.1 Georgia;letter-spacing:-2px}html[lang=en] .sub{font:28px/1.7 sans-serif}html[lang=en] small{display:none}
+@media(max-width:900px){.grid{gap:22px}nav{gap:17px}.intro{width:56%}.links{gap:14px}.wrap{width:90%}.brand{font-size:19px}.intro p{font-size:16px}}
+@media(min-width:761px) and (max-width:1150px){#art{height:44vw}}@media(max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:12px 0 0}nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:5px;margin-top:8px}.intro{width:100%;padding:45px 0 min(67vw,390px)}.intro p{margin:18px 0 21px}.sub{font-size:30px}#art{width:100%;height:min(67vw,390px);mask-image:linear-gradient(transparent,#000 15%)}.grid{grid-template-columns:1fr;gap:30px}section.wrap{padding:42px 0}.paper{grid-template-columns:1fr 30px;gap:6px}.paper span:nth-child(2){grid-row:2;grid-column:1/3}.paper strong{font-size:20px}.row{flex-wrap:wrap;margin-bottom:16px}.row h2{margin:0}h2{font-size:26px}h2 small{font-size:11px;margin-left:10px}.primary{padding:10px 14px}.links{font-size:14px}html{scroll-padding-top:106px}html[lang=en] nav{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 38 36"><path d="M3 16v5m8-12v18M19 3v30m8-22v14m8-10v6"/></svg>Fuqian Yang</a>
+<nav><a href="#home" class="on" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#papers" data-en="Papers">代表论文</a><a href="#profiles" data-en="Profiles">学术主页</a></nav><button aria-label="切换语言 / Switch language" id="lang">中 / EN</button></div></header>
+<main><section class="hero" id="home"><svg id="art" viewBox="0 0 830 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#638e86" stroke-width=".6" fill="none" opacity=".23"/></pattern>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ef9a61"/><stop offset="1" stop-color="#f8cf93"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="tower" stroke="#133f40" stroke-width="1.65" fill="none"><path d="M-14 0L-3-189H3L14 0M0-189V-230M-5-161L6-144L-7-126L8-108L-9-90L10-72L-11-54L12-36L-13-18L14 0M5-161L-6-144L7-126L-8-108L9-90L-10-72L11-54L-12-36L13-18L-14 0M-4-165H4M-5-145H5M-9-90H9M-11-54H11M-12-36H12M-17 0H17"/><path d="M-95 0L0-186L95 0M-66 0L0-115L66 0" stroke-width=".85"/><circle cy="-230" r="4" fill="#e77c42" stroke="none"/></g></defs>
+<rect width="830" height="560" fill="url(#grid)"/><circle cx="650" cy="234" r="85" fill="url(#sun)"/>
+<g fill="none" stroke="#398c85"><path d="M0 240Q363 -58 894 135M0 250Q363 -48 894 145" opacity=".36"/><path d="M427 194L580 77L853 337" stroke-width="1.6" stroke-dasharray="7 6"/><circle cx="580" cy="77" r="4" fill="#146a64"/>
+<g id="rings"></g></g><g id="hills"></g>
+<g id="towers"></g><rect width="830" height="560" filter="url(#grain)" opacity=".08"/>
+</svg><div class="wrap"><div class="intro"><div class="over">WIRELESS COMMUNICATIONS</div>
+<h1 data-en="Fuqian Yang">杨付乾</h1><div class="sub" data-en="杨付乾">Fuqian Yang</div>
+<p data-en="I study HF skywave communications and massive MIMO. I build multi-channel radios to investigate array calibration, channel reciprocity and multi-user transmission.">我从事短波天波通信与大规模 MIMO 研究，搭建多通道收发系统，研究阵列校准、信道互易性与多用户空间复用。</p>
+<div class="links"><a class="primary" href="#papers" data-en="View papers  ↓">查看论文　↓</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div></div></div></section>
+<section class="wrap" id="research"><h2><span data-en="Research">研究方向</span><small>RESEARCH</small></h2><div class="grid">
+<article><svg viewBox="0 0 48 42"><path d="M3 35Q23 27 45 35M4 14Q23 1 44 14M8 32L23 8L40 32M8 32V21M4 25L8 21L12 25"/><circle cx="23" cy="8" r="3" fill="#fafaf6"/></svg>
+<h3 data-en="HF skywave propagation">短波天波信道</h3><p data-en="I compare uplink and downlink measurements to examine how ionospheric changes affect signal power, phase and direction of arrival.">通过上下行双向测量，分析电离层变化对接收功率、相位和到达角的影响，考察信道互易性的适用条件。</p></article>
+<article><svg viewBox="0 0 48 42"><path d="M4 36H44M8 36V19M18 36V15M28 36V11M38 36V7M4 14L43 1" stroke-dasharray="50 1"/><circle cx="8" cy="19" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="28" cy="11" r="2"/><circle cx="38" cy="7" r="2"/></svg>
+<h3 data-en="Massive MIMO calibration">大规模 MIMO 阵列校准</h3><p data-en="I develop over-the-air methods to estimate gain and phase differences across radio chains and study their impact on beamforming.">研究多通道幅相误差的空口估计和校正方法，分析校准精度对波束成形与多用户传输的影响。</p></article>
+<article><svg viewBox="0 0 48 42"><rect x="3" y="5" width="42" height="27" rx="3"/><path d="M8 19H14L18 11L23 26L28 15L32 19H40M24 32V38M15 38H33"/></svg>
+<h3 data-en="Radio testbeds">无线通信实验系统</h3><p data-en="I implement real-time baseband processing on an eight-channel testbed and evaluate spatial multiplexing with field measurements.">在八通道实验平台上实现实时基带处理，结合地波和天波外场测量，评估多天线相干处理与空分传输性能。</p></article>
+</div></section>
+<div class="tint"><section class="wrap" id="papers"><h2><span data-en="Selected publications">代表论文</span><small>SELECTED PUBLICATIONS</small></h2>
+<a class="paper" href="https://doi.org/10.1109/TVT.2026.3669604"><span>2026</span><span><strong>Sparsified Calibration: Ensuring Channel Sparsity in Massive MIMO Systems</strong><b>Fuqian Yang</b>, Chun Cai, Zhipeng Xue, Yutao Wang, Hanyu Zhu, Xiqi Gao<em>IEEE Transactions on Vehicular Technology</em></span><span class="arrow">↗</span></a>
+<a class="paper" href="https://doi.org/10.1109/TVT.2019.2941544"><span>2019</span><span><strong>Massive MIMO Self-Calibration: Optimal Interconnection for Full Calibration</strong>Xiliang Luo, <b>Fuqian Yang</b>, Hanyu Zhu<em>IEEE Transactions on Vehicular Technology</em></span><span class="arrow">↗</span></a>
+<a class="paper" href="https://doi.org/10.1109/TWC.2018.2825982"><span>2018</span><span><strong>Pilot Contamination in Massive MIMO Induced by Timing and Frequency Errors</strong><b>Fuqian Yang</b>, Penghao Cai, Hua Qian, Xiliang Luo<em>IEEE Transactions on Wireless Communications</em></span><span class="arrow">↗</span></a>
+</section></div>
+<section class="wrap" id="profiles"><h2><span data-en="Academic profiles">学术主页</span><small>PROFILES</small></h2><div class="links"><a class="primary" href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://scholar.google.com/scholar?q=author%3A%22Fuqian+Yang%22+MIMO" data-en="Search Google Scholar ↗">Google 学术检索 ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div></section>
+</main><footer class="wrap"><span>© Fuqian Yang</span><a href="#home" data-en="Back to top ↑">返回顶部 ↑</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+function draw(id,markup){by(id).insertAdjacentHTML('beforeend',markup)}
+for(let r=26;r<175;r+=22)draw('rings','<circle cx="427" cy="194" r="'+r+'" opacity="'+(.75-r/265)+'" stroke-width="1.15"/>');
+let seed=21;
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+['#cee0d7','#abcac1','#7eafa5','#548e85','#29655f','#134843'].forEach((color,i)=>{
+let d='M0 560',noise=0;
+for(let x=0;x<=832;x+=2){
+noise=noise*.91+5*(rand()-.5);
+let y=316+i*42+26*Math.sin(x*.009+2*i)+13*Math.cos(x*.024+i)+6*Math.sin(x*.057+i)+noise;
+if(i===5)y=551-(x-140)*.11+noise*.38;
+d+='L'+x+' '+y.toFixed(1)}
+draw('hills','<path fill="'+color+'" d="'+d+'V560Z"/>')
+});
+[148,189,240,315,427,584,795].forEach((x,i)=>{
+let scale=[.27,.34,.47,.78,1.43,1.1,.73][i];
+draw('towers','<use href="#tower" transform="translate('+x+' '+(555-(x-140)*.11)+') scale('+scale+')"/>')
+});
+const words=document.querySelectorAll('[data-en]');
+words.forEach(el=>el.dataset.zh=el.textContent);
+by('lang').onclick=()=>{
+const en=document.documentElement.lang!=='en';
+document.documentElement.lang=en?'en':'zh-CN';
+words.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);
+by('lang').textContent=en?'中文 / EN':'中 / EN';
+};
+const links=[...document.querySelectorAll('nav a')];
+function active(){
+let cur=links.filter(a=>by(a.hash.slice(1)).getBoundingClientRect().top<=125).pop()||links[0];
+if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)cur=links.at(-1);
+links.forEach(a=>a.classList.toggle('on',a===cur))}
+addEventListener('scroll',active,{passive:true});active();
+</script></body></html>
