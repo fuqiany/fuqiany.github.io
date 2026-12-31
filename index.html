@@ -1,74 +1,248 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://fuqiany.github.io/"><title>杨付乾 · Fuqian Yang | Wireless Communications</title>
-<meta name="description" content="杨付乾 Fuqian Yang — 短波天波通信、大规模 MIMO 阵列校准与无线通信实验系统。">
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杨付乾 · Fuqian Yang | 紫金山实验室</title>
+<meta name="description" content="杨付乾，紫金山实验室副研究员。短波天波通信、大规模 MIMO 校准、5G/6G 无线系统与边缘计算。研究科普、论文、专利、项目及获奖。">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:#fafaf6;color:#102f32;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif;--green:#076e65;--line:#cddad4}a,button{color:inherit;text-decoration:none;cursor:pointer}a:hover,button:hover{color:var(--green)}button{font:inherit;border:0;background:none}header{position:sticky;top:0;z-index:4;background:#fafaf6f5;border-bottom:1px solid var(--line)}.wrap{width:min(1140px,88%);margin:auto}.bar,nav,.brand,.links,footer,.row{display:flex;align-items:center}.bar,footer,.row{justify-content:space-between}.bar{height:78px}.brand{font:bold 23px Georgia;gap:10px}.brand svg{width:36px;stroke:var(--green);stroke-width:3.4;stroke-linecap:round}nav{gap:34px;font-size:15px}nav a{padding:6px 0;border-bottom:2px solid transparent}nav a.on{color:var(--green);border-color:currentColor}#lang{border:1px solid #9db6ad;border-radius:6px;padding:3px 13px;font-size:14px}.hero{position:relative;overflow:hidden;background:linear-gradient(#fafaf6,#e7f0e9);border-bottom:1px solid var(--line)}.intro{position:relative;width:49%;padding:96px 0 114px;z-index:1}.over{font:bold 12px/1.5 Consolas,monospace;letter-spacing:2px;color:var(--green);display:flex;align-items:center;gap:13px}.over:before{content:"";width:34px;height:2px;background:currentColor}h1{font-size:clamp(56px,5.7vw,86px);line-height:1.2;letter-spacing:4px;margin:21px 0 2px}.sub{font:italic 37px Georgia;color:#35736e}p{color:#435f60;line-height:1.9}.intro p{font-size:18px;max-width:475px;margin:25px 0 32px}.links{gap:23px;flex-wrap:wrap;font-size:15px}.primary{background:var(--green);color:white;padding:12px 22px;border-radius:7px}.primary:hover{background:#105451;color:white}.links a:hover,.row a:hover{text-decoration:underline;text-underline-offset:5px}#art{position:absolute;right:0;bottom:0;width:65%;height:100%;max-width:860px;mask-image:linear-gradient(90deg,transparent,#000 31%)}section.wrap{padding:70px 0 56px}h2{font-size:32px;margin:0 0 30px;letter-spacing:1px}h2 small{color:#537570;letter-spacing:2px;font:13px Consolas,monospace;margin-left:17px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px}article{border-top:1px solid #9eb8ae;padding-top:24px}article svg{stroke:var(--green);fill:none;width:48px;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}h3{font-size:21px;margin:12px 0 7px}article p{margin:0}.tint{background:#eef3ee}.paper{display:grid;grid-template-columns:85px 1fr 45px;gap:14px;padding:26px 0;border-top:1px solid var(--line);color:#476260;font-size:15px}.paper strong{display:block;font: bold 22px/1.35 Georgia;color:#153c3c;margin-bottom:7px}.paper:hover strong{color:var(--green);text-decoration:underline}.paper em{display:block;color:#147269}.paper span:first-child,.arrow{font:22px Georgia;color:var(--green)}.arrow{text-align:right}.row a{color:var(--green)}footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px}html[lang=en] h1{font: bold clamp(43px,5vw,76px)/1.1 Georgia;letter-spacing:-2px}html[lang=en] .sub{font:28px/1.7 sans-serif}html[lang=en] small{display:none}
-@media(max-width:900px){.grid{gap:22px}nav{gap:17px}.intro{width:56%}.links{gap:14px}.wrap{width:90%}.brand{font-size:19px}.intro p{font-size:16px}}
-@media(min-width:761px) and (max-width:1150px){#art{height:44vw}}@media(max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:12px 0 0}nav{order:3;width:100%;justify-content:space-between;font-size:14px;gap:5px;margin-top:8px}.intro{width:100%;padding:45px 0 min(67vw,390px)}.intro p{margin:18px 0 21px}.sub{font-size:30px}#art{width:100%;height:min(67vw,390px);mask-image:linear-gradient(transparent,#000 15%)}.grid{grid-template-columns:1fr;gap:30px}section.wrap{padding:42px 0}.paper{grid-template-columns:1fr 30px;gap:6px}.paper span:nth-child(2){grid-row:2;grid-column:1/3}.paper strong{font-size:20px}.row{flex-wrap:wrap;margin-bottom:16px}.row h2{margin:0}h2{font-size:26px}h2 small{font-size:11px;margin-left:10px}.primary{padding:10px 14px}.links{font-size:14px}html{scroll-padding-top:106px}html[lang=en] nav{font-size:13px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 38 36"><path d="M3 16v5m8-12v18M19 3v30m8-22v14m8-10v6"/></svg>Fuqian Yang</a>
-<nav><a href="#home" class="on" data-en="Home">首页</a><a href="#research" data-en="Research">研究方向</a><a href="#papers" data-en="Papers">代表论文</a><a href="#profiles" data-en="Profiles">学术主页</a></nav><button aria-label="切换语言 / Switch language" id="lang">中 / EN</button></div></header>
-<main><section class="hero" id="home"><svg id="art" viewBox="0 0 830 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" stroke="#638e86" stroke-width=".6" fill="none" opacity=".23"/></pattern>
-<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ef9a61"/><stop offset="1" stop-color="#f8cf93"/></linearGradient>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
-<g id="tower" stroke="#133f40" stroke-width="1.65" fill="none"><path d="M-14 0L-3-189H3L14 0M0-189V-230M-5-161L6-144L-7-126L8-108L-9-90L10-72L-11-54L12-36L-13-18L14 0M5-161L-6-144L7-126L-8-108L9-90L-10-72L11-54L-12-36L13-18L-14 0M-4-165H4M-5-145H5M-9-90H9M-11-54H11M-12-36H12M-17 0H17"/><path d="M-95 0L0-186L95 0M-66 0L0-115L66 0" stroke-width=".85"/><circle cy="-230" r="4" fill="#e77c42" stroke="none"/></g></defs>
-<rect width="830" height="560" fill="url(#grid)"/><circle cx="650" cy="234" r="85" fill="url(#sun)"/>
-<g fill="none" stroke="#398c85"><path d="M0 240Q363 -58 894 135M0 250Q363 -48 894 145" opacity=".36"/><path d="M427 194L580 77L853 337" stroke-width="1.6" stroke-dasharray="7 6"/><circle cx="580" cy="77" r="4" fill="#146a64"/>
-<g id="rings"></g></g><g id="hills"></g>
-<g id="towers"></g><rect width="830" height="560" filter="url(#grain)" opacity=".08"/>
-</svg><div class="wrap"><div class="intro"><div class="over">WIRELESS COMMUNICATIONS</div>
-<h1 data-en="Fuqian Yang">杨付乾</h1><div class="sub" data-en="杨付乾">Fuqian Yang</div>
-<p data-en="I study HF skywave communications and massive MIMO. I build multi-channel radios to investigate array calibration, channel reciprocity and multi-user transmission.">我从事短波天波通信与大规模 MIMO 研究，搭建多通道收发系统，研究阵列校准、信道互易性与多用户空间复用。</p>
-<div class="links"><a class="primary" href="#papers" data-en="View papers  ↓">查看论文　↓</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div></div></div></section>
-<section class="wrap" id="research"><h2><span data-en="Research">研究方向</span><small>RESEARCH</small></h2><div class="grid">
-<article><svg viewBox="0 0 48 42"><path d="M3 35Q23 27 45 35M4 14Q23 1 44 14M8 32L23 8L40 32M8 32V21M4 25L8 21L12 25"/><circle cx="23" cy="8" r="3" fill="#fafaf6"/></svg>
-<h3 data-en="HF skywave propagation">短波天波信道</h3><p data-en="I compare uplink and downlink measurements to examine how ionospheric changes affect signal power, phase and direction of arrival.">通过上下行双向测量，分析电离层变化对接收功率、相位和到达角的影响，考察信道互易性的适用条件。</p></article>
-<article><svg viewBox="0 0 48 42"><path d="M4 36H44M8 36V19M18 36V15M28 36V11M38 36V7M4 14L43 1" stroke-dasharray="50 1"/><circle cx="8" cy="19" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="28" cy="11" r="2"/><circle cx="38" cy="7" r="2"/></svg>
-<h3 data-en="Massive MIMO calibration">大规模 MIMO 阵列校准</h3><p data-en="I develop over-the-air methods to estimate gain and phase differences across radio chains and study their impact on beamforming.">研究多通道幅相误差的空口估计和校正方法，分析校准精度对波束成形与多用户传输的影响。</p></article>
-<article><svg viewBox="0 0 48 42"><rect x="3" y="5" width="42" height="27" rx="3"/><path d="M8 19H14L18 11L23 26L28 15L32 19H40M24 32V38M15 38H33"/></svg>
-<h3 data-en="Radio testbeds">无线通信实验系统</h3><p data-en="I implement real-time baseband processing on an eight-channel testbed and evaluate spatial multiplexing with field measurements.">在八通道实验平台上实现实时基带处理，结合地波和天波外场测量，评估多天线相干处理与空分传输性能。</p></article>
-</div></section>
-<div class="tint"><section class="wrap" id="papers"><h2><span data-en="Selected publications">代表论文</span><small>SELECTED PUBLICATIONS</small></h2>
-<a class="paper" href="https://doi.org/10.1109/TVT.2026.3669604"><span>2026</span><span><strong>Sparsified Calibration: Ensuring Channel Sparsity in Massive MIMO Systems</strong><b>Fuqian Yang</b>, Chun Cai, Zhipeng Xue, Yutao Wang, Hanyu Zhu, Xiqi Gao<em>IEEE Transactions on Vehicular Technology</em></span><span class="arrow">↗</span></a>
-<a class="paper" href="https://doi.org/10.1109/TVT.2019.2941544"><span>2019</span><span><strong>Massive MIMO Self-Calibration: Optimal Interconnection for Full Calibration</strong>Xiliang Luo, <b>Fuqian Yang</b>, Hanyu Zhu<em>IEEE Transactions on Vehicular Technology</em></span><span class="arrow">↗</span></a>
-<a class="paper" href="https://doi.org/10.1109/TWC.2018.2825982"><span>2018</span><span><strong>Pilot Contamination in Massive MIMO Induced by Timing and Frequency Errors</strong><b>Fuqian Yang</b>, Penghao Cai, Hua Qian, Xiliang Luo<em>IEEE Transactions on Wireless Communications</em></span><span class="arrow">↗</span></a>
-</section></div>
-<section class="wrap" id="profiles"><h2><span data-en="Academic profiles">学术主页</span><small>PROFILES</small></h2><div class="links"><a class="primary" href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://scholar.google.com/citations?user=KFZcjIgAAAAJ&hl=zh-CN&oi=sra" data-en="Search Google Scholar ↗">Google 学术检索 ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div></section>
-</main><footer class="wrap"><span>© Fuqian Yang</span><a href="#home" data-en="Back to top ↑">返回顶部 ↑</a></footer>
+*{box-sizing:border-box}html{scroll-padding-top:110px}body{margin:0;color:#10383a;background:#fafaf6;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif;--g:#086d63;--line:#ccdcd6}
+.wrap{width:min(1120px,90%);margin:auto}a{color:var(--g);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;border:1px solid #acc5be;background:transparent;padding:7px 15px;border-radius:6px}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true],.cta{background:var(--g);color:white}
+header{position:sticky;top:0;z-index:2;background:#fafaf6f7;border-bottom:1px solid var(--line)}.bar,nav,.links,.toolbar,footer,.sectionhead{display:flex;align-items:center;gap:22px;flex-wrap:wrap}.bar,footer,.sectionhead{justify-content:space-between}.bar{padding:16px 0;font-size:15px}.brand{font:bold 23px Georgia;color:#143c3c}.brand svg{vertical-align:middle;width:35px;margin-right:10px}nav a{color:#234745}
+.hero{position:relative;overflow:hidden;background:linear-gradient(#fafaf6,#e1eee7)}.art{position:absolute;right:0;bottom:0;width:60%;max-width:980px;mask-image:linear-gradient(90deg,transparent,black 32%)}.bio{position:relative;width:51%;padding:70px 0 80px}.label{font: bold 12px/1.6 Consolas,monospace;letter-spacing:2px;color:var(--g)}h1{font-size:clamp(48px,5vw,78px);line-height:1.15;margin:18px 0 6px}.other{font:italic 32px Georgia;color:#386d68}h3{font-size:18px;margin:16px 0 6px}p{color:#3e5e60;line-height:1.9;margin:8px 0 18px}.links{font-size:15px;gap:18px}.cta{border-radius:6px;padding:10px 16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;border-bottom:1px solid var(--line)}.stats a{text-align:center;border-right:1px solid var(--line)}.stats a:last-child{border:0}.stats b{font:36px Georgia;margin-right:12px;color:#133839}
+section.wrap{padding:48px 0 54px}h2{margin:0;font-size:30px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}article{padding:24px 28px;border:1px solid var(--line);background:#fffefa;border-radius:10px}article h3{font-size:21px;margin:10px 0}article a{font-size:14px}.tint{background:#eef4ef}.toolbar{gap:9px;margin:20px 0}.toolbar input{margin-left:auto;min-width:0;width:260px;background:white}.toolbar button,.toolbar select{font-size:15px}.entry{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:21px 0;border-top:1px solid #c8d9d1}.entry strong{font-size:18px;line-height:1.45;display:block}.entry small{display:block;font-size:14px;color:#486263;margin-top:6px}.entry time{font:17px/1.6 Georgia;color:var(--g)}.entry em{color:#17685f;font-size:15px}.entry a{font-size:14px}.more{display:block;margin:18px auto 0}summary{color:var(--g);margin-top:20px;font-size:15px}footer{padding:26px 0;font-size:14px;border-top:1px solid var(--line)}#count{font-size:14px;color:#476361}#results{overflow-wrap:anywhere}
+@media(max-width:930px){.bar{gap:8px}nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:14px}.stats b{display:block;margin:0}.bio{width:60%}.toolbar input{width:100%;margin:0}.grid{gap:12px}}
+@media(max-width:700px){.bio{width:100%;padding:38px 0 59vw}.art{width:100%;mask-image:linear-gradient(transparent,black 15%)}.grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr auto;gap:7px}.entry div{grid-row:2;grid-column:1/-1}.stats{font-size:13px}.stats b{font-size:28px}.links{gap:12px;font-size:14px}nav{font-size:13px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}.bar{padding:9px 0}.toolbar button,.toolbar select{padding:6px 9px;font-size:14px}article{padding:20px}h2{font-size:25px}.sectionhead{gap:6px}section.wrap{padding:34px 0}.brand{font-size:21px}}
+</style></head>
+<body>
+<header><div class="wrap bar"><a href="#home" class="brand"><svg viewBox="0 0 38 36"><path d="M3 16v5m8-12v18M19 3v30m8-22v14m8-10v6" stroke="#086d63" stroke-width="3.4" stroke-linecap="round"/></svg>Fuqian Yang</a><nav id="menu"></nav><button id="language">English</button></div></header>
+<main id="home">
+<div class="hero">
+<svg class="art" viewBox="0 0 840 530" aria-hidden="true">
+<defs><pattern id="mesh" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#9dbcb6" opacity=".24"/></pattern>
+<g id="tower" stroke="#123f40" stroke-width="1.7" fill="none"><path d="M-14 0L-2-198H2L14 0M0-198V-228M-5-150L6-130L-7-110L9-90L-10-70L11-50L-12-30L14 0M5-150L-6-130L7-110L-9-90L10-70L-11-50L12-30L-14 0M-92 0L0-196L92 0M-66 0L0-120L66 0"/><circle cy="-228" r="4" fill="#e67946" stroke="none"/></g></defs>
+<rect width="840" height="530" fill="url(#mesh)"/><circle cx="658" cy="250" r="87" fill="#f2b479"/>
+<g stroke="#338579" fill="none"><path d="M0 220Q380 -38 860 115M0 229Q380 -29 860 124" opacity=".36"/><path d="M420 187L580 63L852 350" stroke-dasharray="7 5"/><g id="waves" opacity=".45"></g></g><g id="terrain"></g></svg>
+<div class="wrap"><div class="bio" id="intro"></div></div></div>
+<div class="wrap stats" id="stats"></div>
+<section id="research" class="wrap"><h2 id="heading"></h2><div id="topics" class="grid"></div></section>
+<div class="tint"><section id="works" class="wrap">
+<div class="sectionhead"><h2 id="title"></h2><a id="scholar">Google Scholar ↗</a></div>
+<div id="tabs" class="toolbar"></div>
+<div class="toolbar"><select id="kind"></select><select id="years"></select><input type="search" id="search"></div>
+<div id="count" role="status"></div><div id="results"></div><div id="more"></div>
+</section></div></main>
+<footer class="wrap"><span>© Fuqian Yang · Purple Mountain Laboratories</span><a href="#home" id="back"></a></footer>
 <script>
-const by=id=>document.getElementById(id);
-function draw(id,markup){by(id).insertAdjacentHTML('beforeend',markup)}
-for(let r=26;r<175;r+=22)draw('rings','<circle cx="427" cy="194" r="'+r+'" opacity="'+(.75-r/265)+'" stroke-width="1.15"/>');
-let seed=21;
-function rand(){seed=seed*16807%2147483647;return seed/2147483647}
-['#cee0d7','#abcac1','#7eafa5','#548e85','#29655f','#134843'].forEach((color,i)=>{
-let d='M0 560',noise=0;
-for(let x=0;x<=832;x+=2){
-noise=noise*.91+5*(rand()-.5);
-let y=316+i*42+26*Math.sin(x*.009+2*i)+13*Math.cos(x*.024+i)+6*Math.sin(x*.057+i)+noise;
-if(i===5)y=551-(x-140)*.11+noise*.38;
-d+='L'+x+' '+y.toFixed(1)}
-draw('hills','<path fill="'+color+'" d="'+d+'V560Z"/>')
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let en=false,tab='papers',limit=6;
+const t=(zh,eng)=>en?eng:zh;
+const names={papers:['论文','Papers'],patents:['专利','Patents'],projects:['项目','Projects'],awards:['荣誉与资助','Honors']};
+const categories={journal:['期刊','Journal'],conference:['会议','Conference'],grant:['授权','Granted'],application:['公开申请','Published applications']};
+const keys=Object.keys(names);
+const year=r=>String(r.year||r.date||r.period||'').slice(0,4);
+const kind=r=>r.type||(r.number?(r.number.endsWith('B')?'grant':'application'):'');
+const authors=r=>esc(r.authors).replace(/Fuqian Yang|杨付乾/g,'<b>$&</b>');
+const label=k=>t(...names[k]);
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN';
+ $('language').textContent=t('English','中文');
+ $('menu').innerHTML='<a href="#home">'+t('首页','Home')+'</a><a href="#research">'+t('研究领域','Research')+'</a>'+keys.map(k=>'<a href="#'+k+'">'+label(k)+'</a>').join('');
+ $('intro').innerHTML='<div class="label">WIRELESS COMMUNICATIONS</div><h1>'+t('杨付乾','Fuqian Yang')+'</h1><div class="other">'+t('Fuqian Yang','杨付乾')+'</div><h3>'+esc(t(profile.job,profile.jobEn))+'</h3><p>'+esc(t(profile.zh,profile.en))+'</p><div class="links"><a class="cta" href="#papers">'+t('浏览成果 ↓','View work ↓')+'</a><a href="'+esc(profile.scholar)+'">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div><details><summary>'+t('教育与工作经历','Education and experience')+'</summary>'+profile.history.map(h=>'<p>'+esc(t(...h))+'</p>').join('')+'</details>';
+ $('scholar').href=profile.scholar;
+ $('stats').innerHTML=keys.map(k=>'<a href="#'+k+'"><b>'+data[k].length+'</b>'+label(k)+'</a>').join('');
+ $('heading').textContent=t('研究领域 · 科普','Research explained');
+ $('topics').innerHTML=data.research.map((r,i)=>'<article><div class="label">'+String(i+1).padStart(2,'0')+' / '+esc(t(r.zh,r.en))+'</div><h3>'+esc(t(r.q,r.qEn))+'</h3><p>'+esc(t(r.body,r.bodyEn))+'</p><a href="#papers" data-topic="'+i+'">'+t('相关论文','Related papers')+' →</a></article>').join('');
+ $('title').textContent=t('成果与荣誉','Work and honors');
+ $('back').textContent=t('返回顶部 ↑','Back to top ↑');
+ $('search').placeholder=t('搜索标题、作者、编号…','Search this section…');
+ $('search').setAttribute('aria-label',$('search').placeholder);
+ setup();
+}
+function setup(){
+ $('tabs').innerHTML=keys.map(k=>'<button data-tab="'+k+'" aria-pressed="'+(tab===k)+'">'+label(k)+' · '+data[k].length+'</button>').join('');
+ const rows=data[tab],types=[...new Set(rows.map(kind).filter(Boolean))];
+ const years=[...new Set(rows.map(year).filter(Boolean))].sort().reverse();
+ function options(id,label,items){
+ const el=$(id),v=el.value;
+ el.innerHTML='<option value="">'+label+'</option>'+items.map(([k,name])=>'<option value="'+esc(k)+'">'+esc(name)+'</option>').join('');
+ el.setAttribute('aria-label',label);el.hidden=!items.length;
+ if(items.some(x=>x[0]===v))el.value=v;
+ }
+ options('kind',t('全部类型','All types'),types.map(k=>[k,t(...categories[k])+' ('+rows.filter(r=>kind(r)===k).length+')']));
+ options('years',tab==='projects'?t('全部起始年份','Start year'):t('全部年份','All years'),years.map(y=>[y,y]));
+ list();
+}
+function entry(r){
+ let title,desc='',info='',link='',action='',date=r.period||r.date||r.year||'';
+ if(tab==='papers'){
+ title=r.title;desc=authors(r);info=t(...categories[kind(r)])+' · '+r.venue;
+ link=r.doi?'https://doi.org/'+r.doi:'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+r.title+'"');
+ action=r.doi?'DOI':t('学术检索','Scholar');
+ }else if(tab==='patents'){
+ title=r.title;desc=authors(r);info=t(...categories[kind(r)])+' · '+r.number;
+ link='https://patents.google.com/patent/'+r.number+'/'+t('zh','en');action=t('专利详情','Patent');
+ }else{
+ title=t(r.zh,r.en);if(tab==='projects'){info=t(r.source,r.sourceEn);desc=esc(t(r.role,r.roleEn))}
+ }
+ return '<div class="entry"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong>'+(desc?'<small>'+desc+'</small>':'')+(info?'<em>'+esc(info)+'</em>':'')+'</div>'+(link?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+action+' ↗</a>':'')+'</div>';
+}
+function list(){
+ const q=$('search').value.trim().toLowerCase(),y=$('years').value,c=$('kind').value;
+ const rows=data[tab].filter(r=>(!y||year(r)===y)&&(!c||kind(r)===c)&&Object.values(r).join(' ').toLowerCase().includes(q)).sort((a,b)=>year(b).localeCompare(year(a)));
+ $('count').textContent=t('匹配 '+rows.length+' 条',rows.length+(rows.length===1?' result':' results'))+(tab==='patents'?t(' · 日期为授权公告日或申请公开日',' · Dates refer to grant or application publication'):'');
+ $('results').innerHTML=rows.slice(0,limit).map(entry).join('')||'<p>'+t('没有匹配结果，请修改关键词或清除筛选。','No results. Try another keyword or clear the filters.')+'</p>';
+ $('more').innerHTML=(rows.length>limit?'<button id="expand">'+t('展开其余 '+(rows.length-limit)+' 条','Show all results')+'</button>':rows.length>6?'<button id="collapse">'+t('收起','Show fewer')+'</button>':'')+((q||y||c)?' <button id="reset">'+t('清除筛选','Clear filters')+'</button>':'');
+}
+function select(k,q=''){
+ tab=k;limit=6;$('kind').value='';$('years').value='';$('search').value=q;setup();$('works').scrollIntoView();
+}
+document.addEventListener('click',e=>{
+ let a=e.target.closest('a,button');if(!a)return;
+ let dest=a.dataset.tab||a.getAttribute('href')?.replace(/^#/,'');
+ if(keys.includes(dest)){
+ e.preventDefault();let i=a.dataset.topic;
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+dest);select(dest,i===undefined?'':data.research[i].keyword);
+ }else if(a.id==='expand'){limit=Infinity;list()}
+ else if(a.id==='collapse'||a.id==='reset'){if(a.id==='reset')select(tab);else{limit=6;list();$('works').scrollIntoView()}}
 });
-[148,189,240,315,427,584,795].forEach((x,i)=>{
-let scale=[.27,.34,.47,.78,1.43,1.1,.73][i];
-draw('towers','<use href="#tower" transform="translate('+x+' '+(555-(x-140)*.11)+') scale('+scale+')"/>')
-});
-const words=document.querySelectorAll('[data-en]');
-words.forEach(el=>el.dataset.zh=el.textContent);
-by('lang').onclick=()=>{
-const en=document.documentElement.lang!=='en';
-document.documentElement.lang=en?'en':'zh-CN';
-words.forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh);
-by('lang').textContent=en?'中文 / EN':'中 / EN';
+$('language').onclick=()=>{en=!en;render()};
+for(const id of ['search','years','kind'])$(id).oninput=()=>{limit=6;list()};
+function landscape(){
+ for(let i=30;i<180;i+=22)$('waves').insertAdjacentHTML('beforeend','<circle cx="420" cy="187" r="'+i+'"/>');
+ let seed=19;
+ ['#c4dbd2','#98c0b6','#71a397','#487f77','#255c56','#123e3d'].forEach((color,i)=>{
+ let d='M0 530',n=0;
+ for(let x=0;x<=840;x+=2){
+ seed=seed*16807%2147483647;n=n*.9+5*(seed/2147483647-.5);
+ const y=i===5?538-x*.085+n*.3:314+i*37+26*Math.sin(x*.009+2*i)+12*Math.cos(x*.024+i)+n;
+ d+='L'+x+' '+y.toFixed(1)}
+ $('terrain').insertAdjacentHTML('beforeend','<path fill="'+color+'" d="'+d+'V530Z"/>')
+ });
+ [150,210,290,420,586,777].forEach((x,i)=>$('terrain').insertAdjacentHTML('beforeend','<use href="#tower" transform="translate('+x+' '+(541-x*.085)+') scale('+[.3,.48,.78,1.4,1.05,.74][i]+')"/>'));
+}
+
+// ================== 个人资料与成果维护区 ==================
+// 每个栏目可复制一整行 {...}, 再修改各字段。保留英文逗号、双引号。
+// 论文 type 为 journal 或 conference，doi 可省略。专利仅收录已公开条目。
+// 项目与荣誉无日期可留空。科普 keyword 填写可在论文题目中检索到的词。
+const profile = {
+  "job": "紫金山实验室 · 普适通信研究中心 · 副研究员",
+  "jobEn": "Associate Research Fellow · Purple Mountain Laboratories",
+  "zh": "我研究 5G/6G 无线通信、大规模 MIMO、短波移动通信与边缘计算。通过搭建多通道收发系统和开展外场测量，我希望弄清如何让多根天线协同工作，让更多用户共享有限的无线频谱。",
+  "en": "I study 5G/6G wireless systems, massive MIMO, HF mobile communications and edge computing. I build multichannel radios and conduct field measurements to understand how antenna arrays can help more users share the radio spectrum.",
+  "scholar": "https://scholar.google.com/citations?user=KFZcjIgAAAAJ&hl=zh-CN&oi=sra",
+  "history": [
+    [
+      "2020 年至今 · 紫金山实验室普适通信研究中心，无线通信研究。",
+      "Since 2020 · Wireless communications research, Purple Mountain Laboratories."
+    ],
+    [
+      "2020 年 · 中国科学院上海微系统与信息技术研究所，通信与信息系统博士。",
+      "2020 · PhD in Communications and Information Systems, Shanghai Institute of Microsystem and Information Technology, Chinese Academy of Sciences."
+    ],
+    [
+      "2015 年 · 西南交通大学，通信工程学士。",
+      "2015 · BE in Communication Engineering, Southwest Jiaotong University."
+    ],
+    [
+      "2013–2014 年 · 德国慕尼黑工业大学，国家留学基金委资助交流。",
+      "2013–2014 · CSC exchange, Technical University of Munich."
+    ]
+  ]
 };
-const links=[...document.querySelectorAll('nav a')];
-function active(){
-let cur=links.filter(a=>by(a.hash.slice(1)).getBoundingClientRect().top<=125).pop()||links[0];
-if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)cur=links.at(-1);
-links.forEach(a=>a.classList.toggle('on',a===cur))}
-addEventListener('scroll',active,{passive:true});active();
-</script></body></html>
+const data = {
+  papers: [
+    {"year":2026,"type":"conference","title":"Absolute Calibration for HF Skywave Massive MIMO Systems Using Multiple Calibration Sources","authors":"Fuqian Yang, Yutao Wang, Chun Cai, Penghao Cai, Li You, and Xiqi Gao","venue":"IEEE ICCT"},
+    {"year":2025,"type":"conference","title":"Deep unfolding based simplified information geometry approach for massive MIMO-OFDM channel estimation","authors":"Chun Cai, Fuqian Yang, Jiyuan Yang, Hebing Wu, Jinlin Zhang, and Xiqi Gao","venue":"IEEE VTC"},
+    {"year":2025,"type":"conference","title":"Massive MIMO Statistical CSI Correlation: Measurements and Analyses","authors":"Fuqian Yang, Chun Cai, Hebing Wu, Jinlin Zhang, Xiao Liang, Xiqi Gao","venue":"IEEE WCNC"},
+    {"year":2024,"type":"conference","title":"Dictionary matrix map in massive MIMO systems","authors":"Fuqian Yang, Penghao Cai, Chun Cai, Hanyu Zhu, and Xiqi Gao","venue":"IEEE ICCT"},
+    {"year":2024,"type":"conference","title":"Low-latency beam-multiplexing scheme for efficient cell search in massive MIMO systems","authors":"Yunfei Wang, Fuqian Yang, Jinlin Zhang, and Xiqi Gao","venue":"IEEE ICCT"},
+    {"year":2024,"type":"conference","title":"Blind residual CFO estimation via CNN-enabled EM algorithm","authors":"P. Cai, Fuqian Yang, Z. Xue, Y. Wang, H. Zhu, and X. Gao","venue":"IEEE VTC"},
+    {"year":2021,"type":"conference","title":"Optimal configuration of intelligent walls for interference management in smart buildings","authors":"J. Zong, Fuqian Yang, Y. Zhou, H. Qian, and X. Luo","venue":"IEEE CIC ICCC"},
+    {"year":2020,"type":"conference","title":"Optimal query policy and task offloading in dynamic environments","authors":"J. Zong, Fuqian Yang, and X. Luo","venue":"IEEE ICC Workshops"},
+    {"year":2020,"type":"conference","title":"Global traffic state recovery via local observations with generative adversarial networks","authors":"M. He, X. Luo, Z. Wang, Fuqian Yang, H. Qian, and C. Hua","venue":"IEEE ICASSP"},
+    {"year":2019,"type":"conference","title":"Task Offloading Strategy and Pricing Scheme in Fog-Enabled Networks","authors":"Fuqian Yang, P. Cai, H. Qian, and X. Luo","venue":"IEEE GLOBECOM"},
+    {"year":2019,"type":"conference","title":"Uplink pilot allocation in massive MIMO over Gauss–Markov fading channels","authors":"Fuqian Yang, J. Zong, and X. Luo","venue":"IEEE VTC"},
+    {"year":2019,"type":"conference","title":"JOTE: Joint offloading of task and energy in fog-enabled IoT networks","authors":"P. Cai, Fuqian Yang, Y. Zhao, H. Qian, and X. Luo","venue":"IEEE VTC"},
+    {"year":2018,"type":"conference","title":"Online optimal task offloading with one-bit feedback","authors":"S. Zhao, Z. Zhu, Fuqian Yang, and X. Luo","venue":"IEEE GlobalSIP"},
+    {"year":2018,"type":"conference","title":"Optimal task offloading in fog-enabled networks via index policies","authors":"Fuqian Yang, Z. Zhu, S. Zhao, Y. Yang, and X. Luo","venue":"IEEE GlobalSIP"},
+    {"year":2018,"type":"conference","title":"Optimal Interconnection for Massive MIMO Self-Calibration","authors":"H. Zhu, Fuqian Yang, Z. Zhu, and X. Luo","venue":"IEEE ICC"},
+    {"year":2018,"type":"conference","title":"How to interconnect for massive MIMO self-calibration?","authors":"Fuqian Yang, H. Zhu, C. Shen, L. Dai, and X. Luo","venue":"IEEE ICASSP"},
+    {"year":2017,"type":"conference","title":"Massive MIMO performance with timing & frequency errors","authors":"Fuqian Yang, X. Zhang, P. Cai, and X. Luo","venue":"IEEE GlobalSIP","doi":"10.1109/GLOBALSIP.2017.8308646"},
+    {"year":2017,"type":"conference","title":"Aligning or not aligning in massive MIMO downlink?","authors":"P. Cai, Fuqian Yang, X. Zhang, S. Tomasin, and X. Luo","venue":"IEEE GlobalSIP"},
+    {"year":2016,"type":"conference","title":"Pilot decontamination via doppler PSD alignment","authors":"X. Luo, X. Zhang, P. Cai, and Fuqian Yang","venue":"IEEE GlobalSIP"},
+    {"year":2026,"type":"journal","title":"Absolute calibration in massive MIMO systems: Analysis of errors and SNR requirements","authors":"Fuqian Yang, J. Zhang, Y. Wang, Chun Cai, H. Wu, and X. Gao","venue":"Digital Communications and Networks"},
+    {"year":2026,"type":"journal","title":"Sparsified calibration: ensuring channel sparsity in massive MIMO systems","authors":"Fuqian Yang, C. Cai, Z. Xue, Y. Wang, H. Zhu, and X. Gao","venue":"IEEE Transactions on Vehicular Technology","doi":"10.1109/TVT.2026.3669604"},
+    {"year":2025,"type":"journal","title":"Expectation-Maximization Based Information Geometry Approach for Massive MIMO-OFDM Channel Estimation","authors":"C. Cai, J. Yang, Fuqian Yang, and X. Gao","venue":"IEEE Transactions on Communications"},
+    {"year":2025,"type":"journal","title":"Windowed information geometry approach for low-complexity channel estimation in massive MIMO-OFDM systems","authors":"C. Cai, J. Yang, Fuqian Yang, H. Wu, and X. Gao","venue":"IEEE Transactions on Wireless Communications"},
+    {"year":2021,"type":"journal","title":"Intelligent traffic network control in the era of internet of vehicles","authors":"H. Zhu, Z. Wang, Fuqian Yang, Y. Zhou, and X. Luo","venue":"IEEE Transactions on Vehicular Technology"},
+    {"year":2020,"type":"journal","title":"Three-dimensional channel power spectrum extraction in massive MIMO for industrial IoT","authors":"X. Luo, H. Zhu, and Fuqian Yang","venue":"IEEE Internet of Things Journal"},
+    {"year":2020,"type":"journal","title":"JOTE: Joint offloading of tasks and energy in fog-enabled IoT networks","authors":"P. Cai, Fuqian Yang, J. Wang, X. Wu, Y. Yang, and X. Luo","venue":"IEEE Internet of Things Journal"},
+    {"year":2020,"type":"journal","title":"A restless MAB-based index policy for UL pilot allocation in massive MIMO over Gauss–Markov fading channels","authors":"Fuqian Yang and X. Luo","venue":"IEEE Transactions on Vehicular Technology"},
+    {"year":2019,"type":"journal","title":"Massive MIMO self-calibration: Optimal interconnection for full calibration","authors":"X. Luo, Fuqian Yang, and H. Zhu","venue":"IEEE Transactions on Vehicular Technology","doi":"10.1109/TVT.2019.2941544"},
+    {"year":2018,"type":"journal","title":"Pilot contamination in massive MIMO induced by timing and frequency errors","authors":"Fuqian Yang, P. Cai, H. Qian, and X. Luo","venue":"IEEE Transactions on Wireless Communications","doi":"10.1109/TWC.2018.2825982"},
+  ],
+  patents: [
+    {"date":"2026.12.15","number":"CN119484209B","title":"基于加窗的信息几何信道估计方法、装置、设备、介质及产品","authors":"蔡春，杨付乾，高西奇"},
+    {"date":"2026.09.11","number":"CN122740857A","title":"一种大规模多输入多输出短波通信系统非对称自主选频方法、装置及设备","authors":"蔡朋浩，朱晗宇，杨付乾，王玉桃，陈茜茜，朱峰，万福，高西奇"},
+    {"date":"2026.08.28","number":"CN119484210B","title":"一种信道估计方法、装置、电子设备、存储介质和程序","authors":"蔡春，杨付乾，高西奇"},
+    {"date":"2026.08.14","number":"CN122578396A","title":"OFDM信号峰均比降低方法、设备、程序产品及存储介质","authors":"王玉桃，杨付乾，薛志鹏，万福，高西奇"},
+    {"date":"2026.03.24","number":"CN121036842B","title":"卫星通信的波束指向校准方法以及装置","authors":"朱峰，汪云飞，杨付乾，李佳璐，万福，高西奇"},
+    {"date":"2026.03.17","number":"CN115865162B","title":"天线通道校正方法、装置、设备和存储介质","authors":"王玉桃，杨付乾，高西奇"},
+    {"date":"2026.02.10","number":"CN121508590A","title":"大规模多输入多输出短波通信自主选频方法、装置及设备","authors":"杨付乾，蔡朋浩，王玉桃，朱峰，万福，高西奇"},
+    {"date":"2026.01.09","number":"CN121308813A","title":"卫星移动通信测试系统、方法、装置、设备、介质及程序","authors":"朱峰，杨付乾，李佳璐，黄莉，万福，高西奇"},
+    {"date":"2025.10.28","number":"CN119402108B","title":"天线阵列的互耦系数确定方法、装置、设备及程序产品","authors":"王玉桃，李炎红，杨付乾，张培欣，高西奇"},
+    {"date":"2025.10.10","number":"CN116319231B","title":"频偏导致的QAM星座图旋转估计方法、存储介质及设备","authors":"王玉桃，杨付乾，蔡朋浩"},
+    {"date":"2025.09.16","number":"CN119583261B","title":"一种信道评估方法及相关装置","authors":"蔡春，杨付乾，高西奇"},
+    {"date":"2025.08.01","number":"CN115664907B","title":"MU-MIMO模式上行信道的频偏估计方法、装置、设备及介质","authors":"王玉桃，杨付乾"},
+    {"date":"2025.07.25","number":"CN120378023A","title":"基站校正方法、电子设备、程序产品及存储介质","authors":"杨付乾，王玉桃，蔡春，朱晗宇，高西奇"},
+    {"date":"2025.05.27","number":"CN120049904A","title":"一种接收机的信号处理方法、系统、设备、介质及产品","authors":"朱晗宇，杨付乾，高西奇"},
+    {"date":"2025.01.03","number":"CN119254285A","title":"一种目标感知方法、装置、设备、介质及产品","authors":"王玉桃，杨付乾，薛志鹏，蔡朋浩"},
+    {"date":"2024.11.05","number":"CN118900147A","title":"一种终端定位方法、装置、设备、存储介质及产品","authors":"徐贵州，杨付乾，高西奇，万福"},
+    {"date":"2024.10.18","number":"CN118801935A","title":"一种多入多出系统中的稀疏校正方法、装置、设备及介质","authors":"杨付乾，薛志鹏，王玉桃，蔡春，高西奇"},
+    {"date":"2024.08.09","number":"CN118474858A","title":"一种位置确定方法、装置、设备、介质及产品","authors":"杨付乾，蔡春，王玉桃，薛志鹏，高西奇"},
+    {"date":"2024.07.09","number":"CN118316486A","title":"信道知识地图构建方法、装置、设备、介质和程序产品","authors":"杨付乾，王玉桃，蔡春，高西奇"},
+    {"date":"2024.04.05","number":"CN117834369A","title":"QAM信号的偏差估计方法、装置、设备及存储介质","authors":"王玉桃，杨付乾，蔡朋浩，高西奇"},
+    {"date":"2024.03.01","number":"CN117639965A","title":"多通道校正方法、装置、电子设备及存储介质","authors":"王玉桃，杨付乾"},
+    {"date":"2021.08.27","number":"CN110021168B","title":"一种车联网下实现实时智能交通管理的分级决策方法","authors":"罗喜良，杨付乾"},
+  ],
+  projects: [
+    {"period":"2027–2030","zh":"大规模 MIMO 天波超视距通信理论与技术研究","en":"Theory and techniques for beyond-line-of-sight skywave massive MIMO","source":"区域创新发展联合基金重点支持项目 · U26A2026","sourceEn":"NSFC Regional Innovation Joint Fund · U26A2026","role":"课题负责人","roleEn":"Subproject lead"},
+    {"period":"2025–2027","zh":"大规模MIMO卫星移动通信技术及试验系统研发","en":"Massive MIMO satellite mobile communications and testbed development","source":"省重大专项","sourceEn":"Provincial major project","role":"骨干科研人员","roleEn":"Key researcher"},
+    {"period":"2024–2026","zh":"短波天波大规模MIMO系统绝对校正技术研究","en":"Absolute calibration for HF skywave massive MIMO systems","source":"国家自然科学基金青年科学基金项目 · 62301363","sourceEn":"NSFC Young Scientists Fund · 62301363","role":"主持","roleEn":"Principal investigator"},
+    {"period":"2023–2024","zh":"大维信道长时信息与位置映射关系的实测评估","en":"Measuring the relationship between location and long-term channel statistics","source":"东南大学–华为无线通信联合实验室","sourceEn":"Southeast University–Huawei Joint Lab","role":"骨干参与","roleEn":"Key contributor"},
+    {"period":"2021–2023","zh":"演进中的移动通信技术——6G高频无线系统与关键器件","en":"High-frequency 6G radio systems and key components","source":"国家实验室项目","sourceEn":"National laboratory project","role":"参与","roleEn":"Participant"},
+    {"period":"2021–2023","zh":"B5G/6G移动通信系统与关键技术","en":"B5G/6G mobile systems and key technologies","source":"自立项目","sourceEn":"Internal project","role":"参与","roleEn":"Participant"},
+    {"period":"2020–2023","zh":"车联网云雾计算协同理论和算法研究","en":"Cloud–fog collaboration for connected vehicles","source":"国家自然科学基金面上项目 · 61971286","sourceEn":"NSFC General Program · 61971286","role":"参与","roleEn":"Participant"},
+    {"period":"2019–2020","zh":"天地融合大规模无线移动通信","en":"Integrated space–terrestrial wireless mobile communications","source":"自立项目","sourceEn":"Internal project","role":"参与","roleEn":"Participant"},
+    {"period":"2017–2019","zh":"广播信道容量区域的Marton内界最优性分析","en":"Optimality of Marton’s inner bound for broadcast channels","source":"国家自然科学基金青年科学基金项目 · 61601288","sourceEn":"NSFC Young Scientists Fund · 61601288","role":"参与","roleEn":"Participant"},
+    {"period":"","zh":"大规模无线通信物理层基础理论与技术","en":"Physical-layer theory and techniques for large-scale wireless communications","source":"国家重点研发计划 · 2018YFB1801100","sourceEn":"National Key R&D Program · 2018YFB1801100","role":"","roleEn":""},
+    {"period":"","zh":"天地融合卫星移动通信技术基础","en":"Foundations of integrated terrestrial and satellite mobile communications","source":"江苏省前沿引领技术基础研究专项 · BK20192002","sourceEn":"Jiangsu Frontier Research Program · BK20192002","role":"","roleEn":""},
+  ],
+  awards: [
+    {"year":"2025","zh":"紫金山实验室普适通信研究中心优秀员工","en":"Outstanding Employee, Research Center for Ubiquitous Communications"},
+    {"year":"2021","zh":"江苏省双创博士","en":"Jiangsu Innovation and Entrepreneurship Doctoral Talent Program"},
+    {"year":"2021","zh":"江宁区高层次创新人才计划（企业创新类）","en":"Jiangning High-Level Innovation Talent Program · Enterprise Innovation"},
+    {"year":"2021","zh":"紫金山实验室年度优秀员工","en":"Outstanding Employee, Purple Mountain Laboratories"},
+    {"year":"2018","zh":"IEEE GlobalSIP 参会旅行资助 · 美国阿纳海姆","en":"IEEE GlobalSIP Travel Grant · Anaheim, USA"},
+    {"year":"2018","zh":"上海科技大学三好学生（2017–2018 学年）","en":"Merit Student, ShanghaiTech University, 2017–2018"},
+    {"year":"","zh":"全国数学建模比赛省一等奖","en":"Provincial First Prize, National Mathematical Modeling Competition"},
+    {"year":"","zh":"国家励志奖学金","en":"National Encouragement Scholarship"},
+    {"year":"","zh":"国家留学基金管理委员会（CSC）资助","en":"China Scholarship Council funding"},
+  ],
+  research: [
+    {"zh":"短波天波通信","en":"HF skywave","q":"短波怎样越过地平线？","qEn":"How can radio reach beyond the horizon?","body":"部分短波信号进入高空电离层后会逐渐弯向地面，到达视线以外。电离层随昼夜变化，同一频率早晨能通，傍晚可能就不稳定。我们用多根天线记录不同方向的回波，研究何时选频、哪些用户可以共用同一频率。","bodyEn":"The ionosphere can bend HF signals back toward Earth. As it changes through the day, a frequency that works in the morning may fade by dusk. We measure incoming waves with multiple antennas to study frequency selection and when users can share a channel.","keyword":"skywave"},
+    {"zh":"大规模 MIMO 校准","en":"Array calibration","q":"为什么天线越多，越需要校准？","qEn":"Why calibrate a large antenna array?","body":"同一束电波到达不同天线的时间略有差别，接收电路也会额外引入偏差。如果把电路误差当成传播差异，基站就可能判断错方向。我们研究如何利用已知信号估计每条通道的偏差，让阵列对准目标。","bodyEn":"A wave reaches each antenna at a slightly different time. Electronics add delays of their own. If we confuse the two, a beam can point in the wrong direction. Reference signals help us measure and correct these errors.","keyword":"calibration"},
+    {"zh":"5G / 6G 无线系统","en":"5G / 6G systems","q":"基站如何听清同时说话的用户？","qEn":"How can a base station tell users apart?","body":"手机发送一段基站认识的信号，叫作导频。基站比较它在各根天线上的变化，估计每名用户的传播路径。路径差异足够大时，就有机会分离同频信号。我们的研究关注导频如何分配，以及时钟偏差怎样影响识别。","bodyEn":"Phones transmit known signals called pilots. By comparing them across antennas, a base station can estimate each user’s channel. Distinct channels help separate simultaneous transmissions. We study pilot assignment and the effects of imperfect clocks.","keyword":"pilot"},
+    {"zh":"边缘计算","en":"Edge computing","q":"手机上的任务应该交给谁算？","qEn":"Where should a phone run a task?","body":"手机处理一帧图像需要耗电，传到附近服务器则需要上传和排队。网络拥堵时，服务器即使算得快，结果也可能回来得更晚。我们研究如何结合信道状态、负载与能耗，动态决定在哪里计算。","bodyEn":"Processing a frame on a phone costs battery power. Sending it to a nearby server adds transmission and queueing delays. We study how changing radio conditions, workload and energy use affect that choice.","keyword":"offloading"},
+  ],
+};
+landscape();
+render();
+if(keys.includes(location.hash.slice(1)))select(location.hash.slice(1));
+</script>
+</body>
+</html>
