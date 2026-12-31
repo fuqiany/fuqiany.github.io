@@ -1,0 +1,20 @@
+---
+layout: none
+title: 项目科普
+permalink: /projects/
+---
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · 杨付乾</title>
+<link rel="stylesheet" href="/science.css"><script defer src="/science.js"></script></head>
+<body><header><a class="logo" href="/">Fuqian Yang</a><nav><a href="/">个人主页</a><a href="/projects/">全部项目</a></nav></header>
+<main class="catalog"><div class="eyebrow">RESEARCH STORIES　/　杨付乾</div>
+<h1>项目科普</h1>
+<p>从天线收到的第一段电波，到远海上的一次通话。选一个问题，了解背后的研究。</p>
+<input id="find" type="search" aria-label="搜索项目" placeholder="输入关键词或项目编号"><span id="total" role="status"></span>
+<div id="cards">
+{% assign all = site.pages | sort: "period" | reverse %}
+{% for item in all %}{% if item.slug_id %}
+<a class="card" href="{{ item.url }}"><small>{{ item.category_name }}　{{ item.period }}</small><h2>{{ item.title | escape }} ↗</h2><span>{{ item.project_name | escape }}</span><small>{{ item.fund | escape }}</small></a>
+{% endif %}{% endfor %}
+</div></main></body></html>
