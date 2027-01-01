@@ -1,10 +1,10 @@
 [
   {
-    "zh": "短波天波通信",
-    "en": "HF skywave",
+    "zh": "大规模 MIMO 技术",
+    "en": "Massive MIMO",
     "q": "短波怎样越过地平线？",
-    "qEn": "How can radio reach beyond the horizon?",
     "body": "部分短波信号进入高空电离层后会逐渐弯向地面，到达视线以外。电离层随昼夜变化，同一频率早晨能通，傍晚可能就不稳定。我们用多根天线记录不同方向的回波，研究何时选频、哪些用户可以共用同一频率。",
+    "qEn": "How can radio reach beyond the horizon?",
     "bodyEn": "The ionosphere can bend HF signals back toward Earth. As it changes through the day, a frequency that works in the morning may fade by dusk. We measure incoming waves with multiple antennas to study frequency selection and when users can share a channel.",
     "keyword": "skywave"
   },
@@ -12,8 +12,8 @@
     "zh": "大规模 MIMO 校准",
     "en": "Array calibration",
     "q": "为什么天线越多，越需要校准？",
-    "qEn": "Why calibrate a large antenna array?",
     "body": "同一束电波到达不同天线的时间略有差别，接收电路也会额外引入偏差。如果把电路误差当成传播差异，基站就可能判断错方向。我们研究如何利用已知信号估计每条通道的偏差，让阵列对准目标。",
+    "qEn": "Why calibrate a large antenna array?",
     "bodyEn": "A wave reaches each antenna at a slightly different time. Electronics add delays of their own. If we confuse the two, a beam can point in the wrong direction. Reference signals help us measure and correct these errors.",
     "keyword": "calibration"
   },
@@ -21,8 +21,8 @@
     "zh": "5G / 6G 无线系统",
     "en": "5G / 6G systems",
     "q": "基站如何听清同时说话的用户？",
-    "qEn": "How can a base station tell users apart?",
     "body": "手机发送一段基站认识的信号，叫作导频。基站比较它在各根天线上的变化，估计每名用户的传播路径。路径差异足够大时，就有机会分离同频信号。我们的研究关注导频如何分配，以及时钟偏差怎样影响识别。",
+    "qEn": "How can a base station tell users apart?",
     "bodyEn": "Phones transmit known signals called pilots. By comparing them across antennas, a base station can estimate each user’s channel. Distinct channels help separate simultaneous transmissions. We study pilot assignment and the effects of imperfect clocks.",
     "keyword": "pilot"
   },
@@ -30,8 +30,8 @@
     "zh": "边缘计算",
     "en": "Edge computing",
     "q": "手机上的任务应该交给谁算？",
-    "qEn": "Where should a phone run a task?",
     "body": "手机处理一帧图像需要耗电，传到附近服务器则需要上传和排队。网络拥堵时，服务器即使算得快，结果也可能回来得更晚。我们研究如何结合信道状态、负载与能耗，动态决定在哪里计算。",
+    "qEn": "Where should a phone run a task?",
     "bodyEn": "Processing a frame on a phone costs battery power. Sending it to a nearby server adds transmission and queueing delays. We study how changing radio conditions, workload and energy use affect that choice.",
     "keyword": "offloading"
   }
