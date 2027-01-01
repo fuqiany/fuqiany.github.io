@@ -3,7 +3,7 @@
     "date": "2026-12",
     "tag": "外场试验",
     "tagEn": "Field trial",
-    "zh": "团队在海南开展短波天波通信试验，测量远距离链路的上下行信号。",
+    "zh": "团队南京-海口开展短波天波通信试验，测量远距离链路天波信道及上下行传输，8通道下行增益可达16.8d B，链路峰值速率可达 45 Kbps。",
     "en": "Our team conducted HF skywave trials in Hainan, measuring uplink and downlink signals over long-distance links.",
     "link": "#systems/短波"
   },
