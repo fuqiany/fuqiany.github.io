@@ -2,6 +2,20 @@ media:
   input: media
   output: /media
 content:
+  - name: systems
+    label: 试验系统研发
+    type: file
+    path: systems.json
+    list: true
+    fields:
+      - {"name":"zh","label":"中文名称","type":"string","required":true}
+      - {"name":"en","label":"英文名称","type":"string","required":false}
+      - {"name":"spec","label":"关键参数","type":"string","required":true}
+      - {"name":"specEn","label":"英文参数","type":"string","required":false}
+      - {"name":"body","label":"研发工作","type":"text","required":true}
+      - {"name":"bodyEn","label":"英文研发工作","type":"text","required":false}
+      - {"name":"result","label":"试验与技术贡献","type":"text","required":true}
+      - {"name":"resultEn","label":"英文试验与技术贡献","type":"text","required":false}
   - name: papers
     label: 论文
     type: file
