@@ -2,6 +2,20 @@ media:
   input: media
   output: /media
 content:
+  - name: news
+    label: 最新动态
+    type: file
+    path: news.json
+    list: true
+    fields:
+      - {"name":"date","label":"日期（YYYY、YYYY-MM 或 YYYY-MM-DD）","type":"string","required":true}
+      - {"name":"tag","label":"分类","type":"string","required":true}
+      - {"name":"tagEn","label":"英文分类","type":"string","required":false}
+      - {"name":"zh","label":"中文动态","type":"text","required":true}
+      - {"name":"en","label":"英文动态","type":"text","required":false}
+      - {"name":"link","label":"关联链接（如 #projects/U26A2026、#systems/短波 或网址）","type":"string","required":false}
+      - {"name":"image","label":"配图","type":"image","required":false}
+      - {"name":"caption","label":"图片说明","type":"string","required":false}
   - name: systems
     label: 试验系统研发
     type: file
