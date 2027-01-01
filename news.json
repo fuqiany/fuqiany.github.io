@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-12",
+    "tag": "外场试验",
+    "tagEn": "Field trial",
+    "zh": "团队在海南开展短波天波通信试验，测量远距离链路的上下行信号。",
+    "en": "Our team conducted HF skywave trials in Hainan, measuring uplink and downlink signals over long-distance links.",
+    "link": "#systems/短波"
+  },
+  {
+    "date": "2026-12",
+    "tag": "专利授权",
+    "tagEn": "Patent",
+    "zh": "“基于加窗的信息几何信道估计方法、装置、设备、介质及产品”获发明专利授权。",
+    "en": "A patent was granted for our windowed information geometry method for channel estimation.",
+    "link": "#patents/CN119484209B"
+  },
+  {
+    "date": "2026",
+    "tag": "系统研发",
+    "tagEn": "Testbed",
+    "zh": "在短波地波四用户空分试验中，下行系统总速率达到单通道平均速率的 48～54 倍，上行达到 29～32 倍。",
+    "en": "In four-user HF groundwave trials with spatial multiplexing, aggregate rates reached 48–54 times the single-channel average on the downlink and 29–32 times on the uplink.",
+    "link": "#systems/短波"
+  },
+  {
+    "date": "2026",
+    "tag": "项目获批",
+    "tagEn": "Funding",
+    "zh": "参与的国家自然科学基金区域创新发展联合基金重点支持项目“大规模 MIMO 天波超视距通信理论与技术研究”获批，我担任课题负责人。",
+    "en": "The NSFC Regional Innovation Joint Fund approved our project on beyond-line-of-sight skywave massive MIMO. I lead a subproject.",
+    "link": "#projects/U26A2026"
+  },
+  {
+    "date": "2026",
+    "tag": "论文发表",
+    "tagEn": "Publication",
+    "zh": "关于大规模 MIMO 稀疏校正与信道稀疏性保持的研究发表于 IEEE Transactions on Vehicular Technology。",
+    "en": "Our paper “Sparsified calibration: ensuring channel sparsity in massive MIMO systems” appeared in IEEE Transactions on Vehicular Technology.",
+    "link": "#papers/10.1109/TVT.2026.3669604"
+  },
+  {
+    "date": "2025",
+    "tag": "荣誉奖励",
+    "tagEn": "Honor",
+    "zh": "获评紫金山实验室普适通信研究中心年度优秀员工。",
+    "en": "I received the Outstanding Employee Award from the Research Center for Ubiquitous Communications at Purple Mountain Laboratories.",
+    "link": "#awards/普适通信研究中心优秀员工"
+  },
+  {
+    "date": "2025",
+    "tag": "论文发表",
+    "tagEn": "Publication",
+    "zh": "关于大规模 MIMO-OFDM 信道估计的期望最大化信息几何方法发表于 IEEE Transactions on Communications。",
+    "en": "Our work on expectation-maximization-based information geometry for massive MIMO-OFDM channel estimation appeared in IEEE Transactions on Communications.",
+    "link": "#papers/Expectation-Maximization"
+  }
+]

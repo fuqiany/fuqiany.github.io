@@ -32,6 +32,24 @@ section.wrap{padding:48px 0 54px}h2{margin:0;font-size:30px}.grid{display:grid;g
 @media(max-width:1180px){.bar{gap:8px}#menu{order:3;width:100%;justify-content:space-between;gap:6px;flex-wrap:wrap;white-space:normal}.stats b{display:block;margin:0}html{scroll-padding-top:135px}}
 @media(max-width:780px){.system-row{grid-template-columns:1fr;gap:12px;padding:22px 0}.system-row h3{font-size:19px}.system-row p{font-size:15px}#menu{gap:4px 14px;justify-content:flex-start}html{scroll-padding-top:155px}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(6,1fr);row-gap:14px}.stats a{grid-column:span 2}.stats a:nth-child(n+4){grid-column:span 3}.stats a:nth-child(3){border:0}#tabs{gap:6px}.sectionhead h2{font-size:21px}.sectionhead a{font-size:13px}}
+#news{padding:36px 0 30px;border-bottom:1px solid var(--line)}
+#news-toggle{border:0;padding:6px 2px;color:var(--g);font-size:15px}
+#news-toggle:hover{background:transparent;text-decoration:underline}
+#news-list{list-style:none;margin:18px 0 0;padding:0}
+#news-list li{display:grid;grid-template-columns:102px 112px 1fr;align-items:baseline;gap:22px;position:relative;padding:13px 0}
+#news-list time{font:15px/1.6 Consolas,monospace;color:#426360}
+#news-list li:before,#news-list li:after{content:"";position:absolute;left:105px;background:#b9d2c9;top:0;bottom:0;width:1px}
+#news-list li:first-child:before{top:25px}
+#news-list li:last-child:before{bottom:calc(100% - 25px)}
+#news-list li:after{top:21px;left:101px;width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #fafaf6}
+#news-list li:first-child:after{background:#df733c}
+#news-list b{font-size:14px;color:var(--g)}
+#news-list .story{color:#173f40;overflow-wrap:anywhere}
+#news-list .story span{color:var(--g);white-space:nowrap}
+#news-list img{display:block;max-width:100%;max-height:220px;margin:12px 0 4px;border-radius:7px}
+@media(max-width:1240px){#menu{order:3;width:100%;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;white-space:normal}.bar{gap:8px}html{scroll-padding-top:140px}}
+@media(max-width:760px){#news-list li{grid-template-columns:auto 1fr;gap:4px 16px;padding:12px 0 12px 21px}#news-list li:before{left:5px}#news-list li:after{left:1px}#news-list li>div{grid-column:1/-1;font-size:15px}#menu{justify-content:flex-start}html{scroll-padding-top:165px}}
+@media(max-width:400px){#menu{gap:3px 10px}html{scroll-padding-top:188px}}
 </style></head>
 <body>
 <header><div class="wrap bar"><a href="#home" class="brand"><svg viewBox="0 0 38 36"><path d="M3 16v5m8-12v18M19 3v30m8-22v14m8-10v6" stroke="#086d63" stroke-width="3.4" stroke-linecap="round"/></svg>Fuqian Yang</a><nav id="menu"></nav><button id="language">English</button></div></header>
@@ -44,6 +62,9 @@ section.wrap{padding:48px 0 54px}h2{margin:0;font-size:30px}.grid{display:grid;g
 <g stroke="#338579" fill="none"><path d="M0 220Q380 -38 860 115M0 229Q380 -29 860 124" opacity=".36"/><path d="M420 187L580 63L852 350" stroke-dasharray="7 5"/><g id="waves" opacity=".45"></g></g><g id="terrain"></g></svg>
 <div class="wrap"><div class="bio" id="intro"></div></div></div>
 <div class="wrap stats" id="stats"></div>
+<section id="news" class="wrap" aria-labelledby="news-heading" hidden>
+<div class="sectionhead"><h2 id="news-heading"></h2><button id="news-toggle" aria-controls="news-list" hidden></button></div>
+<ol id="news-list"></ol></section>
 <section id="research" class="wrap"><h2 id="heading"></h2><div id="topics" class="grid"></div></section>
 <div class="tint"><section id="works" class="wrap">
 <div class="sectionhead"><h2 id="title"></h2><a id="scholar">Google Scholar ↗</a></div>
@@ -59,15 +80,42 @@ let en=false,tab='papers',limit=6;
 const t=(zh,eng)=>en?(eng||zh):zh;
 const names={papers:['论文','Papers'],patents:['专利','Patents'],projects:['项目','Projects'],systems:['试验系统研发','Testbeds'],awards:['荣誉与资助','Honors']};
 const categories={journal:['期刊','Journal'],conference:['会议','Conference'],grant:['授权','Granted'],application:['公开申请','Published applications']};
-const keys=Object.keys(names);
+const keys=['systems','papers','patents','projects','awards'];
 const year=r=>String(r.year||r.date||r.period||'').slice(0,4);
 const kind=r=>r.status||r.type||(r.number?(r.number.endsWith('B')?'grant':'application'):'');
 const authors=r=>esc(r.authors).replace(/Fuqian Yang|杨付乾/g,'<b>$&</b>');
 const label=k=>t(...names[k]);
+let newsOpen=false;
+function related(hash){
+ if(!hash.startsWith('#'))return null;
+ const [k,...parts]=hash.replace(/^#/,'').split('/');
+ if(!keys.includes(k))return null;
+ try{return [k,decodeURIComponent(parts.join('/'))]}catch{return null}
+}
+function renderNews(){
+ const list=Array.isArray(data.news)?data.news.slice():[];
+ $('news').hidden=!list.length;
+ const stamp=r=>String(r.date||'').trim().split(/[./-]/).map(x=>x.padStart(2,'0')).join('-');
+ list.sort((a,b)=>stamp(b).localeCompare(stamp(a)));
+ $('news-heading').textContent=t('最新动态','News');
+ const btn=$('news-toggle');
+ btn.hidden=list.length<=5;
+ btn.setAttribute('aria-expanded',String(newsOpen));
+ btn.textContent=newsOpen?t('收起 ↑','Show fewer ↑'):t('查看全部 '+list.length+' 条 ↓','View all '+list.length+' ↓');
+ $('news-list').innerHTML=list.slice(0,newsOpen?list.length:5).map(r=>{
+  const date=stamp(r),url=String(r.link||'').trim(),local=related(url),href=local?url:safe(url);
+  const message=esc(t(r.zh,r.en)),img=safe(r.image);
+  const photo=img?'<a target="_blank" rel="noopener" href="'+esc(img)+'"><img loading="lazy" src="'+esc(img)+'" alt="'+esc(r.caption||t(r.zh,r.en))+'"></a>':'';
+  const body=href?'<a class="story" href="'+esc(href)+'"'+(local?'':' target="_blank" rel="noopener"')+'>'+message+' <span aria-hidden="true">'+(local?'→':'↗')+'</span></a>':message;
+  return '<li><time datetime="'+esc(date)+'">'+esc(date.replaceAll('-','.'))+'</time><b>'+esc(t(r.tag,r.tagEn))+'</b><div>'+body+photo+'</div></li>';
+ }).join('');
+}
+$('news-toggle').onclick=()=>{newsOpen=!newsOpen;renderNews()};
 function render(){
+ renderNews();
  document.documentElement.lang=en?'en':'zh-CN';
  $('language').textContent=t('English','中文');
- $('menu').innerHTML='<a href="#home">'+t('首页','Home')+'</a><a href="#research">'+t('研究领域','Research')+'</a><a href="/projects/">'+t('项目科普','Stories')+'</a>'+keys.map(k=>'<a href="#'+k+'">'+label(k)+'</a>').join('');
+ $('menu').innerHTML='<a href="#home">'+t('首页','Home')+'</a><a href="#news">'+t('最新动态','News')+'</a><a href="#research">'+t('研究领域','Research')+'</a><a href="/projects/">'+t('项目科普','Stories')+'</a>'+keys.map(k=>'<a href="#'+k+'">'+label(k)+'</a>').join('');
  $('intro').innerHTML=(safe(profile.photo)?'<img style="width:98px;height:98px;object-fit:cover;border-radius:50%" alt="杨付乾" src="'+esc(profile.photo)+'">':'')+'<div class="label">WIRELESS COMMUNICATIONS</div><h1>'+t('杨付乾','Fuqian Yang')+'</h1><div class="other">'+t('Fuqian Yang','杨付乾')+'</div><h3>'+esc(t(profile.job,profile.jobEn))+'</h3><p>'+esc(t(profile.zh,profile.en))+'</p><div class="links"><a class="cta" href="#papers">'+t('浏览成果 ↓','View work ↓')+'</a><a href="'+esc(profile.scholar)+'">Google Scholar ↗</a><a href="https://orcid.org/0009-0006-2942-2516">ORCID ↗</a><a href="https://github.com/fuqiany">GitHub ↗</a></div><details><summary>'+t('教育与工作经历','Education and experience')+'</summary>'+(profile.history||[]).map(h=>'<p>'+esc(t(h.zh,h.en))+'</p>').join('')+'</details>';
  $('scholar').href=profile.scholar;
  $('stats').innerHTML=keys.map(k=>'<a href="#'+k+'"><b>'+data[k].length+'</b>'+label(k)+'</a>').join('');
@@ -137,6 +185,10 @@ function select(k,q=''){
 document.addEventListener('click',e=>{
  let a=e.target.closest('a,button');if(!a)return;
  let dest=a.dataset.tab||a.getAttribute('href')?.replace(/^#/,'');
+ const target=related(a.getAttribute('href')||'');
+ if(target&&dest.includes('/')){
+  e.preventDefault();history.pushState(null,'',a.getAttribute('href'));select(...target);return;
+ }
  if(keys.includes(dest)){
  e.preventDefault();let i=a.dataset.topic;
  if(location.protocol!=='file:')history.replaceState(null,'','#'+dest);select(dest,i===undefined?'':data.research[i].keyword);
@@ -168,12 +220,18 @@ function projectLink(s){return originals.includes(s)?'/projects/'+s+'/':'/projec
 function safe(u){return /^(https?:\/\/|\/[^/\\])/i.test(u||'')?u:''}
 async function loadData(k){const r=await fetch('/'+k+'.json',{cache:'no-cache'});if(!r.ok)throw Error(k);return r.json()}
 async function start(){
-const [profile,...rows]=await Promise.all(['profile',...keys,'research'].map(k=>k==='systems'?loadData(k).catch(()=>[]):loadData(k)));
-data=Object.fromEntries([...keys,'research'].map((k,i)=>[k,rows[i]||[]]));
+const [profile,...rows]=await Promise.all(['profile',...keys,'research','news'].map(k=>(k==='systems'||k==='news')?loadData(k).catch(()=>[]):loadData(k)));
+data=Object.fromEntries([...keys,'research','news'].map((k,i)=>[k,rows[i]||[]]));
 window.profile=profile;profile.scholar=safe(profile.scholar);
 landscape();
 render();
-if(keys.includes(location.hash.slice(1)))select(location.hash.slice(1));
+function followHash(){
+ const dest=related(location.hash);
+ if(dest)select(...dest);
+ else if(['#news','#research','#home'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+}
+followHash();
+window.addEventListener('hashchange',followHash);
 }
 let data;
 start().catch(()=>{$('intro').textContent='资料加载失败，请刷新或稍后重试。'});
