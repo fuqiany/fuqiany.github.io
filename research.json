@@ -2,37 +2,37 @@
   {
     "zh": "大规模 MIMO 技术",
     "en": "Massive MIMO",
-    "q": "短波怎样越过地平线？",
-    "body": "部分短波信号进入高空电离层后会逐渐弯向地面，到达视线以外。电离层随昼夜变化，同一频率早晨能通，傍晚可能就不稳定。我们用多根天线记录不同方向的回波，研究何时选频、哪些用户可以共用同一频率。",
-    "qEn": "How can radio reach beyond the horizon?",
-    "bodyEn": "The ionosphere can bend HF signals back toward Earth. As it changes through the day, a frequency that works in the morning may fade by dusk. We measure incoming waves with multiple antennas to study frequency selection and when users can share a channel.",
+    "q": "多根天线怎样听得更清，还能分清不同用户？",
+    "qEn": "How can many antennas hear a weak signal and tell users apart?",
+    "body": "同一部手机发出的信号到达基站各根天线时，强弱和相位略有不同。基站把信号的相位对齐后再加权合并，有用信号就能相互增强，独立噪声却很难同步叠加。这就是阵列增益。不同手机在阵列上留下的信号特征差异足够大时，基站还能分离它们在同一时间、同一频率发来的数据，这就是空分多址。",
+    "bodyEn": "A phone’s signal arrives at each antenna with a slightly different strength and phase. The base station aligns the phases and combines the signals. They reinforce one another while independent noise adds less coherently. This is array gain. When users have sufficiently distinct spatial signatures, the array can also separate their data on the same frequency at the same time. This is space-division multiple access.",
+    "keyword": "massive MIMO"
+  },
+  {
+    "zh": "5G/6G 移动通信",
+    "en": "5G/6G Mobile Communications",
+    "q": "体育场里几万人同时上网，基站怎样分配资源？",
+    "qEn": "How does 5G serve a packed stadium, and what could 6G add?",
+    "body": "看台上，有人直播，有人发照片。5G 用正交频分复用（OFDM）把宽频带划分为许多窄子载波，基站按需分配时频资源，再用多天线波束成形把信号集中送往不同用户。面向 6G，研究人员正探索用人工智能预测业务需求、调整资源分配，还希望让通信信号兼顾感知，例如通过回波估计车辆的速度。",
+    "bodyEn": "Some fans are streaming video while others upload photos. In 5G, orthogonal frequency-division multiplexing (OFDM) divides a wide band into narrow subcarriers. The base station schedules time and frequency resources and steers beams toward users. Research toward 6G explores using AI to anticipate traffic and adjust scheduling, and using echoes of communication signals to measure a vehicle’s speed.",
+    "keyword": "OFDM"
+  },
+  {
+    "zh": "短波天波通信",
+    "en": "HF Skywave Communications",
+    "q": "短波怎样越过地平线，传到上千公里外？",
+    "qEn": "How can shortwave radio travel thousands of kilometres beyond the horizon?",
+    "body": "地球表面有弧度，远方的电台早已在地平线以下。短波斜向上发射后，遇到高空中电子密度随高度变化的电离层。在合适的频率和入射角下，电波会逐渐弯回地面，这种传播方式称为天波传播。日照会改变电离层的电子密度，所以白天能接通的频率，到了夜间可能就要重新选择。",
+    "bodyEn": "Earth’s curvature hides distant radio stations below the horizon. High in the ionosphere, electron density changes with altitude. At a suitable frequency and angle, an upward radio wave can gradually bend back toward Earth and reach a distant receiver. This is skywave propagation. Sunlight changes the ionosphere, so a frequency that works by day may need to be replaced at night.",
     "keyword": "skywave"
   },
   {
-    "zh": "大规模 MIMO 校准",
-    "en": "Array calibration",
-    "q": "为什么天线越多，越需要校准？",
-    "body": "同一束电波到达不同天线的时间略有差别，接收电路也会额外引入偏差。如果把电路误差当成传播差异，基站就可能判断错方向。我们研究如何利用已知信号估计每条通道的偏差，让阵列对准目标。",
-    "qEn": "Why calibrate a large antenna array?",
-    "bodyEn": "A wave reaches each antenna at a slightly different time. Electronics add delays of their own. If we confuse the two, a beam can point in the wrong direction. Reference signals help us measure and correct these errors.",
-    "keyword": "calibration"
-  },
-  {
-    "zh": "5G / 6G 无线系统",
-    "en": "5G / 6G systems",
-    "q": "基站如何听清同时说话的用户？",
-    "body": "手机发送一段基站认识的信号，叫作导频。基站比较它在各根天线上的变化，估计每名用户的传播路径。路径差异足够大时，就有机会分离同频信号。我们的研究关注导频如何分配，以及时钟偏差怎样影响识别。",
-    "qEn": "How can a base station tell users apart?",
-    "bodyEn": "Phones transmit known signals called pilots. By comparing them across antennas, a base station can estimate each user’s channel. Distinct channels help separate simultaneous transmissions. We study pilot assignment and the effects of imperfect clocks.",
-    "keyword": "pilot"
-  },
-  {
-    "zh": "边缘计算",
-    "en": "Edge computing",
-    "q": "手机上的任务应该交给谁算？",
-    "body": "手机处理一帧图像需要耗电，传到附近服务器则需要上传和排队。网络拥堵时，服务器即使算得快，结果也可能回来得更晚。我们研究如何结合信道状态、负载与能耗，动态决定在哪里计算。",
-    "qEn": "Where should a phone run a task?",
-    "bodyEn": "Processing a frame on a phone costs battery power. Sending it to a nearby server adds transmission and queueing delays. We study how changing radio conditions, workload and energy use affect that choice.",
-    "keyword": "offloading"
+    "zh": "卫星移动通信",
+    "en": "Satellite Mobile Communications",
+    "q": "低轨卫星飞得这么快，怎样同时服务多地用户？",
+    "qEn": "How can a fast-moving satellite serve users in different places?",
+    "body": "低轨卫星离地面较近，信号往返所需的时间比经地球静止卫星更短。星载大规模 MIMO 阵列能同时形成多个波束，分别指向不同地区，让空间上可区分的用户复用同一频段。卫星快速飞过时，接收频率会因多普勒效应发生偏移。为了保持连接，系统要补偿频偏、持续调整波束，并在用户离开当前卫星的覆盖范围前把连接交给下一颗卫星。",
+    "bodyEn": "A low Earth orbit satellite offers a shorter signal round trip than a geostationary satellite. A massive MIMO array on board can steer multiple beams toward different regions, letting spatially separable users share spectrum. As the satellite passes overhead, its motion shifts the received frequency through the Doppler effect. Maintaining a connection requires frequency correction, beam tracking and a timely handover to the next satellite.",
+    "keyword": "doppler"
   }
 ]
