@@ -1,0 +1,32 @@
+[
+  {
+    "zh": "地面大规模 MIMO 蜂窝移动通信系统",
+    "en": "Terrestrial Massive MIMO Cellular System",
+    "spec": "1,024 个天线阵元 · 128 路数字通道",
+    "specEn": "1,024 antenna elements · 128 digital channels",
+    "body": "作为骨干成员，我参与了地面大规模 MIMO 蜂窝移动通信系统的研制。基站采用 1,024 个天线阵元，能够实时处理 128 路数字通道的数据。",
+    "bodyEn": "As a core team member, I helped develop a terrestrial massive MIMO cellular testbed. Its base station supports 1,024 antenna elements and processes 128 digital channels in real time.",
+    "result": "平台采用灵活、可移植的软件架构，支持在同一套硬件上配置不同的上下行传输方案，用于验证大规模 MIMO 传输理论。",
+    "resultEn": "The flexible, portable software architecture lets researchers configure different uplink and downlink schemes on the same hardware to test theoretical predictions."
+  },
+  {
+    "zh": "短波大规模 MIMO 移动通信系统",
+    "en": "HF Massive MIMO Mobile Communication System",
+    "spec": "5G NR 架构 · 10、20、40、80 kHz 带宽",
+    "specEn": "5G NR architecture · 10, 20, 40 and 80 kHz bandwidths",
+    "body": "作为骨干成员，我参与研制了基于 5G NR 架构的短波大规模 MIMO 天波试验系统。平台支持四种带宽配置，可联合利用空间、时间和频率资源开展多用户传输试验。团队在南京、济南、青岛和海南等地完成了通信试验。",
+    "bodyEn": "As a core team member, I helped develop an HF skywave massive MIMO testbed based on the 5G NR architecture. It supports four bandwidths and multiuser transmission across space, time and frequency. Our team conducted communication trials in Nanjing, Jinan, Qingdao and Hainan.",
+    "result": "多径传播会使阵列接收到的信号产生幅相变化，给收发通道校正带来困难。针对这一问题，我提出了具有自主知识产权的空口绝对校正算法，解决了多径环境下基站阵列的通道一致性校正难题。",
+    "resultEn": "Multipath propagation changes the amplitudes and phases of the signals received by the array, complicating calibration. I developed a proprietary over-the-air absolute calibration algorithm to align the base station’s radio channels under multipath conditions."
+  },
+  {
+    "zh": "卫星大规模 MIMO 移动通信系统",
+    "en": "Satellite Massive MIMO Mobile Communication System",
+    "spec": "n3 频段 · 频分双工（FDD）· 20 MHz 带宽",
+    "specEn": "Band n3 · Frequency-division duplexing (FDD) · 20 MHz bandwidth",
+    "body": "作为骨干成员，我参与了卫星大规模 MIMO 系统研制，完成了基站与终端软件的开发调试，以及基站直连商用手机的协议适配，为利用现有商用手机开展直连卫星试验奠定了基础。",
+    "bodyEn": "As a core team member, I developed and debugged base station and terminal software and adapted the protocol so the base station could communicate with commercial smartphones. This work laid the groundwork for direct-to-satellite trials with existing phones.",
+    "result": "我参与了基于地面大规模 MIMO 平台的卫星场景模拟试验，验证了大维空时传输和大维随机接入技术。我还提出了稀疏校正增强方案，使信道在变换域中的能量更集中，便于利用稀疏性高效估计信道。",
+    "resultEn": "Using a terrestrial massive MIMO testbed, our team tested high-dimensional space–time transmission and random access in simulated satellite scenarios. I also proposed a calibration enhancement that increases channel sparsity, enabling more efficient sparse channel estimation."
+  }
+]
