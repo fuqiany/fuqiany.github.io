@@ -38,6 +38,9 @@ content:
       - {"name":"slug","label":"唯一网址标识（英文、数字或短横线，发布后保持不变）","type":"string","required":true}
       - {"name":"period","label":"执行时间","type":"string","required":false}
       - {"name":"source","label":"资助来源与编号","type":"string","required":false}
+      - {"name":"pi","label":"项目负责人","type":"string","required":false}
+      - {"name":"piEn","label":"项目负责人英文名","type":"string","required":false}
+      - {"name":"fundingWan","label":"总经费（万元）","type":"string","required":false}
       - {"name":"role","label":"本人角色","type":"string","required":false}
       - {"name":"en","label":"英文名称","type":"string","required":false}
       - {"name":"sourceEn","label":"英文来源","type":"string","required":false}
