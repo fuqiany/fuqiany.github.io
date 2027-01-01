@@ -14,7 +14,16 @@ header{position:sticky;top:0;z-index:2;background:#fafaf6f7;border-bottom:1px so
 section.wrap{padding:48px 0 54px}h2{margin:0;font-size:30px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}article{padding:24px 28px;border:1px solid var(--line);background:#fffefa;border-radius:10px}article h3{font-size:21px;margin:10px 0}article a{font-size:14px}.tint{background:#eef4ef}.toolbar{gap:9px;margin:20px 0}.toolbar input{margin-left:auto;min-width:0;width:260px;background:white}.toolbar button,.toolbar select{font-size:15px}.entry{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:21px 0;border-top:1px solid #c8d9d1}.entry strong{font-size:18px;line-height:1.45;display:block}.entry small{display:block;font-size:14px;color:#486263;margin-top:6px}.entry time{font:17px/1.6 Georgia;color:var(--g)}.entry em{color:#17685f;font-size:15px}.entry a{font-size:14px}.more{display:block;margin:18px auto 0}summary{color:var(--g);margin-top:20px;font-size:15px}footer{padding:26px 0;font-size:14px;border-top:1px solid var(--line)}#count{font-size:14px;color:#476361}#results{overflow-wrap:anywhere}
 @media(max-width:930px){.bar{gap:8px}nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:14px}.stats b{display:block;margin:0}.bio{width:60%}.toolbar input{width:100%;margin:0}.grid{gap:12px}}
 @media(max-width:700px){.bio{width:100%;padding:38px 0 59vw}.art{width:100%;mask-image:linear-gradient(transparent,black 15%)}.grid{grid-template-columns:1fr}.entry{grid-template-columns:1fr auto;gap:7px}.entry div{grid-row:2;grid-column:1/-1}.stats{font-size:13px}.stats b{font-size:28px}.links{gap:12px;font-size:14px}nav{font-size:13px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}.bar{padding:9px 0}.toolbar button,.toolbar select{padding:6px 9px;font-size:14px}article{padding:20px}h2{font-size:25px}.sectionhead{gap:6px}section.wrap{padding:34px 0}.brand{font-size:21px}}
-@media(max-width:1120px){.bar{gap:10px}nav{gap:14px}}@media(max-width:930px){nav{gap:8px}}@media(max-width:450px){nav{white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:4px 12px}html{scroll-padding-top:145px}}</style></head>
+@media(max-width:1120px){.bar{gap:10px}nav{gap:14px}}@media(max-width:930px){nav{gap:8px}}@media(max-width:450px){nav{white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:4px 12px}html{scroll-padding-top:145px}}.project-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0;max-width:800px}
+.project-details dt{font-size:13px;color:#486263}
+.project-details dd{margin:2px 0 0;font-size:15px;font-weight:600;line-height:1.5}
+.project-details .missing{color:#57706c;font-weight:400}
+@media(max-width:700px){
+ .project-details{grid-template-columns:minmax(7em,auto) 1fr;gap:5px 12px;align-items:baseline}
+ .project-details dd{margin:0}
+ .entry .project-details div{display:contents;grid-area:auto}
+}
+</style></head>
 <body>
 <header><div class="wrap bar"><a href="#home" class="brand"><svg viewBox="0 0 38 36"><path d="M3 16v5m8-12v18M19 3v30m8-22v14m8-10v6" stroke="#086d63" stroke-width="3.4" stroke-linecap="round"/></svg>Fuqian Yang</a><nav id="menu"></nav><button id="language">English</button></div></header>
 <main id="home">
@@ -75,6 +84,17 @@ function setup(){
  options('years',tab==='projects'?t('全部起始年份','Start year'):t('全部年份','All years'),years.map(y=>[y,y]));
  list();
 }
+function projectDetails(r){
+ const amount=!r.fundingWan || !Number.isFinite(Number(r.fundingWan))?'':t(r.fundingWan+' 万元','CNY '+(r.fundingWan*10000).toLocaleString('en-US'));
+ const fields=[
+  [t('项目负责人','Principal investigator'),t(r.pi,r.piEn||r.pi)],
+  [t('总经费','Total funding'),amount],
+  [t('本人角色','My role'),t(r.role,r.roleEn)]
+ ];
+ return '<dl class="project-details">'+fields.map(([label,value])=>
+  '<div><dt>'+label+'</dt><dd'+(value?'':' class="missing"')+'>'+esc(value||t('待补充','Not listed'))+'</dd></div>'
+ ).join('')+'</dl>';
+}
 function entry(r){
  let title,desc='',info='',link='',action='',date=r.period||r.date||r.year||'';
  if(tab==='papers'){
@@ -85,9 +105,9 @@ function entry(r){
  title=r.title;desc=authors(r);info=t(...categories[kind(r)])+' · '+r.number;
  link='https://patents.google.com/patent/'+r.number+'/'+t('zh','en');action=t('专利详情','Patent');
  }else{
- title=t(r.zh,r.en);if(tab==='projects'){info=t(r.source,r.sourceEn);desc=esc(t(r.role,r.roleEn));if(r.slug){link=projectLink(r.slug);action=t("项目科普","Read in Chinese")}}
+ title=t(r.zh,r.en);if(tab==='projects'){info=t(r.source,r.sourceEn);if(r.slug){link=projectLink(r.slug);action=t("项目科普","Read in Chinese")}}
  }
- return '<div class="entry"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong>'+(safe(r.pdf)?' <a href="'+esc(r.pdf)+'">PDF ↗</a>':'')+(desc?'<small>'+desc+'</small>':'')+(info?'<em>'+esc(info)+'</em>':'')+'</div>'+(link?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+action+' ↗</a>':'')+'</div>';
+ return '<div class="entry"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong>'+(safe(r.pdf)?' <a href="'+esc(r.pdf)+'">PDF ↗</a>':'')+(desc?'<small>'+desc+'</small>':'')+(info?'<em>'+esc(info)+'</em>':'')+(tab==='projects'?projectDetails(r):'')+'</div>'+(link?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+action+' ↗</a>':'')+'</div>';
 }
 function list(){
  const q=$('search').value.trim().toLowerCase(),y=$('years').value,c=$('kind').value;
